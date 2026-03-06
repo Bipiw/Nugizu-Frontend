@@ -326,7 +326,7 @@ class Importexport extends ImportexportCommon
         $all = !isset($offset) && !isset($noOfRows) && !isset($minId) && !isset($maxId);
         $userId = FatUtility::int($userId);
         $this->settings = $this->getSettings($userId);
-
+      
         $sheetData = array();
         $sheetName = '';
 
@@ -1921,10 +1921,12 @@ class Importexport extends ImportexportCommon
             $useProductId = true;
         }
 
+        $prodTypeIdentifierById = [];
         if (!$this->settings['CONF_USE_PRODUCT_TYPE_ID']) {
-            $ProdTypeIdentifierById = Product::getProductTypes($langId);
+            $prodTypeIdentifierById = Product::getProductTypes($langId);
         }
 
+        $taxCategoryIdentifierById = [];
         if (!$this->settings['CONF_USE_TAX_CATEOGRY_ID']) {
             $taxCategoryIdentifierById = $this->getTaxCategoriesArr();
         }
@@ -1932,15 +1934,17 @@ class Importexport extends ImportexportCommon
         /* if (!$this->settings['CONF_USE_DIMENSION_UNIT_ID']) {
             $lengthUnitsArr = applicationConstants::getLengthUnitsArr($langId);
         } */
-
+        $shippingProfiles = [];
         if (!$this->settings['CONF_USE_SHIPPING_PROFILE_ID']) {
             $shippingProfiles = $this->getShippingProfileArr();
         }
 
+        $shippingPackages = [];
         if (!$this->settings['CONF_USE_SHIPPING_PACKAGE_ID']) {
             $shippingPackages = $this->getShippingPackageArr();
         }
 
+        $weightUnitsArr = [];
         if (!$this->settings['CONF_USE_WEIGHT_UNIT_ID']) {
             $weightUnitsArr = applicationConstants::getWeightUnitsArr($langId);
         }
@@ -2054,14 +2058,15 @@ class Importexport extends ImportexportCommon
                     $colValue = (!empty($row[$columnKey]) ? $row['credential_username'] : Labels::getLabel('LBL_ADMIN', $langId));
                 }
 
-                if ('product_type_identifier' == $columnKey) {
-                    $colValue = (!empty($row['product_type']) && array_key_exists($row['product_type'], $ProdTypeIdentifierById) ? $ProdTypeIdentifierById[$row['product_type']] : 0);
+                if ('product_type_identifier' == $columnKey) {                   
+                    $colValue = (!empty($row['product_type']) && array_key_exists($row['product_type'], $prodTypeIdentifierById) ? $prodTypeIdentifierById[$row['product_type']] : 0);
                 }
 
                 if ('tax_category_id' == $columnKey) {
                     $colValue = (array_key_exists('ptt_taxcat_id', $row) ? $row['ptt_taxcat_id'] : 0);
                 }
-                if ('tax_category_identifier' == $columnKey) {
+                
+                if ('tax_category_identifier' == $columnKey) {                    
                     $colValue = (!empty($row['ptt_taxcat_id']) && array_key_exists($row['ptt_taxcat_id'], $taxCategoryIdentifierById) ? $taxCategoryIdentifierById[$row['ptt_taxcat_id']] : 0);
                 }
 
