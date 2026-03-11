@@ -26,7 +26,7 @@ function loadSlickSlider() {
             vertical: _this.data("vertical"),
             dots: _this.data("slickdots"),
             /*// appendDots: '.slider-controls[data-href="#' + _this.attr("id") + '"]',*/
-            infinite: ('rtl' == langLbl.layoutDirection) ? false : _this.data("infinite"),
+            infinite: _this.data("infinite"),
             variableWidth:
                 _this.data("variablewidth") != undefined
                     ? _this.data("variablewidth")
