@@ -33,7 +33,7 @@ if (false === $exculdeMainFooterElement) { ?>
                                 }
                                 ?>
                                 <img <?php if (AttachedFile::FILE_ATTACHMENT_TYPE_OTHER == $fileData['afile_attachment_type'] && $fileData['afile_aspect_ratio'] > 0) { ?>
-                                    data-ratio="<?php echo $aspectRatioArr[$fileData['afile_aspect_ratio']]; ?>" <?php } ?>
+                                        data-ratio="<?php echo $aspectRatioArr[$fileData['afile_aspect_ratio']]; ?>" <?php } ?>
                                     src="<?php echo $siteLogo; ?>"
                                     alt="<?php echo FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility::VAR_STRING, '') ?>"
                                     title="<?php echo FatApp::getConfig('CONF_WEBSITE_NAME_' . $siteLangId, FatUtility::VAR_STRING, '') ?>">
@@ -60,7 +60,9 @@ if (false === $exculdeMainFooterElement) { ?>
                         </ul>
 
                         <?php
-                        $this->includeTemplate('_partial/headerLanguageArea.php');
+                        if (FatApp::getConfig('CONF_LANG_AREA_IN_FOOTER', FatUtility::VAR_INT, 1)) {
+                            $this->includeTemplate('_partial/headerLanguageArea.php');
+                        }
                         if (!empty(CommonHelper::getTechPartner())) { ?>
                             <div class="payment mt-3">
                                 <img src="<?php echo CONF_WEBROOT_URL; ?>images/payment-method/payment-1.svg" width="36"
@@ -128,7 +130,7 @@ if (false === $exculdeMainFooterElement) { ?>
             $currentUrl = $_SERVER['REQUEST_SCHEME'] . '://';
             $currentUrl .= $_SERVER['HTTP_HOST'] ?? $_SERVER['SERVER_NAME'];
             $currentUrl .= $_SERVER['REQUEST_URI'];
-        ?>
+            ?>
             <!-- Mobile menu -->
             <div class="mobile-actions">
                 <div class="mobile-actions-item">
@@ -230,7 +232,7 @@ if (
         </div>
     </div>
     <script>
-        $(document).ready(function() {
+        $(document).ready(function () {
             setTimeout(() => {
                 $('#cookieInfoBox').show();
             }, 3000);
@@ -241,9 +243,8 @@ if (
 if (!isset($_SESSION['geo_location']) && FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, '') != '') { ?>
     <script
         src="https://maps.googleapis.com/maps/api/js?key=<?php echo FatApp::getConfig('CONF_GOOGLEMAP_API_KEY', FatUtility::VAR_STRING, ''); ?>&libraries=places,marker&loading=async&callback=initMap&v=weekly"
-        async
-        defer>
-    </script>
+        async defer>
+        </script>
 <?php }
 
 if (FatApp::getConfig('CONF_ENABLE_LIVECHAT', FatUtility::VAR_STRING, '')) {
@@ -256,7 +257,7 @@ if (FatApp::getConfig('CONF_SITE_TRACKER_CODE', FatUtility::VAR_STRING, '') /* &
 
 if (FatApp::getConfig("CONF_ENABLE_ENGAGESPOT_PUSH_NOTIFICATION", FatUtility::VAR_STRING, '') && UserAuthentication::getLoggedUserId(true) > 0) { ?>
     <script>
-        $.getScript("https://cdn.engagespot.co/engagespot-client.min.js", function(data, textStatus, jqxhr) {
+        $.getScript("https://cdn.engagespot.co/engagespot-client.min.js", function (data, textStatus, jqxhr) {
             Engagespot.render('#engagespotUI', {
                 apiKey: "<?php echo FatApp::getConfig("CONF_ENGAGESPOT_API_KEY", FatUtility::VAR_STRING, ''); ?>",
                 userId: "<?php echo User::getCredentialName(UserAuthentication::getLoggedUserId(true)); ?>",
@@ -272,7 +273,7 @@ if (FatApp::getConfig("CONF_ENABLE_ENGAGESPOT_PUSH_NOTIFICATION", FatUtility::VA
         <script type="text/javascript">
             var Tawk_API = Tawk_API || {},
                 Tawk_LoadStart = new Date();
-            (function() {
+            (function () {
                 var s1 = document.createElement("script"),
                     s0 = document.getElementsByTagName("script")[0];
                 s1.async = true;
@@ -306,9 +307,9 @@ if (FatApp::getConfig("CONF_ENABLE_ENGAGESPOT_PUSH_NOTIFICATION", FatUtility::VA
                 }
             }
 
-            $(document).ready(function() {
+            $(document).ready(function () {
                 function displayDemoBannerPopup() {
-                    var x = setInterval(function() {
+                    var x = setInterval(function () {
                         var now = new Date($.now());
                         var diffMs = (now.getTime() - parseInt(getCookie(
                             "demoSessionStartTime"))); // milliseconds between now & stored time
@@ -347,12 +348,12 @@ if (FatApp::getConfig("CONF_ENABLE_ENGAGESPOT_PUSH_NOTIFICATION", FatUtility::VA
 
     if (FatApp::getConfig('CONF_PWA_SERVICE_WORKER', FatUtility::VAR_INT, 1)) { ?>
         <script>
-            $(function() {
+            $(function () {
                 if ('serviceWorker' in navigator) {
-                    window.addEventListener('load', function() {
+                    window.addEventListener('load', function () {
                         navigator.serviceWorker.register(
                             '<?php echo CONF_WEBROOT_URL; ?>sw.js?t=<?php echo filemtime(CONF_INSTALLATION_PATH . 'public/sw.js'); ?>&f'
-                        ).then(function(registration) {});
+                        ).then(function (registration) { });
                     });
                 }
             });

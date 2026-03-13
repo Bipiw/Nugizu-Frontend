@@ -87,7 +87,10 @@
                     </div>
                     <div class="top-bar__right">
                         <ul class="quick-nav">
-
+                            <?php if(!FatApp::getConfig('CONF_LANG_AREA_IN_FOOTER', FatUtility::VAR_INT, 1)){?>
+                            <li class="quick-nav-item">
+                                <?php  $this->includeTemplate('_partial/headerLanguageArea.php');?></li>
+                            <?php }?>
                             <?php if (0 < FatApp::getConfig('CONF_RFQ_MODULE', FatUtility::VAR_INT, 0) && 0 < FatApp::getConfig('CONF_GLOBAL_RFQ_MODULE', FatUtility::VAR_INT, 0) && (User::isBuyer(true) || !UserAuthentication::isUserLogged())) { ?>
                             <li class="quick-nav-item item-mobile">
                                 <button class="quick-nav-link btn-rfq" type="button" onclick="requestForQuoteFn(0);">
