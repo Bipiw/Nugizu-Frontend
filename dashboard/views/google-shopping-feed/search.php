@@ -140,9 +140,8 @@
                                         </svg>'
                         ];
                     }
-
                     if ($canEdit && AdsBatch::STATUS_PENDING == $row['adsbatch_status']) {
-                        $data['deleteButton'][] = [
+                        $data['deleteButton'] = [
                             'onclick' => "deleteBatch(" . $row['adsbatch_id'] . ")"
                         ];
                     }
