@@ -325,7 +325,7 @@ class Importexport extends ImportexportCommon
         $all = !isset($offset) && !isset($noOfRows) && !isset($minId) && !isset($maxId);
         $userId = FatUtility::int($userId);
         $this->settings = $this->getSettings($userId);
-      
+
         $sheetData = array();
         $sheetName = '';
 
@@ -811,7 +811,7 @@ class Importexport extends ImportexportCommon
 
     public function exportCategories($langId, $userId = 0)
     {
-        $userId = FatUtility::int($userId);        
+        $userId = FatUtility::int($userId);
         $this->settings = $this->getSettings($userId);
 
         if (!$userId) {
@@ -1000,20 +1000,21 @@ class Importexport extends ImportexportCommon
 
             if (false === $errorInRow && count($prodCatDataArr)) {
                 if ($this->isDefaultSheetData($langId)) {
+                    $parentId = 0;
                     if ($this->settings['CONF_USE_CATEGORY_ID']) {
-                        $parentId = $prodCatDataArr['prodcat_parent'];
+                        $parentId = FatUtility::int($prodCatDataArr['prodcat_parent']);
                     } else {
                         $identifier = mb_strtolower($prodCatDataArr['prodcat_parent']);
                         $categoriesIdentifiers = $this->array_change_key_case_unicode($this->getAllCategoryIdentifiers(false), CASE_LOWER);
                         $parentId = isset($categoriesIdentifiers[$identifier]) ? $categoriesIdentifiers[$identifier] : 0;
                     }
-                    if ($parentId) {
+                    if ($parentId > 0) {
                         $parentCategoryData = ProductCategory::getAttributesById($parentId, 'prodcat_id');
                         if (empty($parentCategoryData) || $parentCategoryData == false) {
                             $parentId = 0;
                         }
-                        $prodCatDataArr['prodcat_parent'] = $parentId;
                     }
+                    $prodCatDataArr['prodcat_parent'] = $parentId;
                 }
 
                 $categoryId = 0;
@@ -2058,15 +2059,15 @@ class Importexport extends ImportexportCommon
                     $colValue = (!empty($row[$columnKey]) ? $row['credential_username'] : Labels::getLabel('LBL_ADMIN', $langId));
                 }
 
-                if ('product_type_identifier' == $columnKey) {                   
+                if ('product_type_identifier' == $columnKey) {
                     $colValue = (!empty($row['product_type']) && array_key_exists($row['product_type'], $prodTypeIdentifierById) ? $prodTypeIdentifierById[$row['product_type']] : 0);
                 }
 
                 if ('tax_category_id' == $columnKey) {
                     $colValue = (array_key_exists('ptt_taxcat_id', $row) ? $row['ptt_taxcat_id'] : 0);
                 }
-                
-                if ('tax_category_identifier' == $columnKey) {                    
+
+                if ('tax_category_identifier' == $columnKey) {
                     $colValue = (!empty($row['ptt_taxcat_id']) && array_key_exists($row['ptt_taxcat_id'], $taxCategoryIdentifierById) ? $taxCategoryIdentifierById[$row['ptt_taxcat_id']] : 0);
                 }
 
