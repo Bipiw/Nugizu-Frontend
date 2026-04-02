@@ -2218,6 +2218,7 @@ copyText = function (obj, applyToolTipInfo = true) {
     } else {
         var title = $(obj).attr("data-url");
     }
+    title = "undefined" == typeof title ? $('.clipboardTextJs').text() : title;
 
     if (!navigator.clipboard) {
         console.warn("clipboard API only works on localhost and https");

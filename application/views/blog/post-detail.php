@@ -5,7 +5,8 @@
             <div class="blog-detail-left">
                 <a class="btn btn-icon btn-link btn-back" href="<?php echo UrlHelper::generateUrl('Blog'); ?>">
                     <svg class="svg" width="20" height="20">
-                        <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-blog.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#arrow-back">
+                        <use
+                            xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-blog.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#arrow-back">
                         </use>
                     </svg>
                 </a> <?php echo Labels::getLabel('LBL_BACK_TO_HOME', $siteLangId); ?>
@@ -13,7 +14,8 @@
                     <h1 class="title"> <?php echo $blogPostData['post_title']; ?></h1>
                     <div class="posted-by">
                         <div class="user-profile">
-                            <div class="user-profile_photo"> <img src="<?php echo CONF_WEBROOT_URL; ?>images/users/100_2.jpg" alt=""></div>
+                            <div class="user-profile_photo"> <img
+                                    src="<?php echo CONF_WEBROOT_URL; ?>images/users/100_2.jpg" alt=""></div>
                             <div class="user-profile_data">
                                 <span class="user-profile_title">
                                     <?php echo $blogPostData['post_author_name']; ?>
@@ -30,17 +32,22 @@
                                 echo Labels::getLabel('Lbl_in', $siteLangId);
                                 foreach ($categories as $id => $name) {
                                     if ($name == end($categories)) { ?>
-                                        <a href="<?php echo UrlHelper::generateUrl('Blog', 'category', array($id)); ?>" class="text--dark"><?php echo $name; ?></a>
-                                    <?php break;
+                                        <a href="<?php echo UrlHelper::generateUrl('Blog', 'category', array($id)); ?>"
+                                            class="text--dark"><?php echo $name; ?></a>
+                                        <?php break;
                                     } ?>
-                                    <a href="<?php echo UrlHelper::generateUrl('Blog', 'category', array($id)); ?>" class="text--dark"><?php echo $name; ?></a>,
-                            <?php }
+                                    <a href="<?php echo UrlHelper::generateUrl('Blog', 'category', array($id)); ?>"
+                                        class="text--dark"><?php echo $name; ?></a>,
+                                <?php }
                             } ?>
                         </span>
                         <div class="share-blog">
-                            <button class="btn btn-outline-brand btn-wide btn-icon no-after" type="button" data-bs-toggle="modal" data-bs-target="#socialSharing<?php echo $blogPostData['post_id']; ?>">
+                            <button class="btn btn-outline-brand btn-wide btn-icon no-after" type="button"
+                                data-bs-toggle="modal"
+                                data-bs-target="#socialSharing<?php echo $blogPostData['post_id']; ?>">
                                 <svg class="svg" width="16" height="16">
-                                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-blog.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#share">
+                                    <use
+                                        xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-blog.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#share">
                                     </use>
                                 </svg>
                                 <?php echo Labels::getLabel('LBL_SHARE'); ?>
@@ -78,14 +85,14 @@
                     <?php if (false === CommonHelper::isAppUser()) { ?>
                         <!-- <div class="post-meta-detail">
                             <?php /*<ul class="likes-count">
-                                    <!--<li><i class="icn-like"><img src="<?php echo CONF_WEBROOT_URL; ?>images/eye.svg"></i>500                     Views </li>-->
-                            <?php if ($blogPostData['post_comment_opened']) { ?>
-                            <li><i class="icn-msg">
-                            <img
-                                        src="<?php echo CONF_WEBROOT_URL; ?>images/comments.svg"></i><?php echo $commentsCount,' ',Labels::getLabel('Lbl_Comments', $siteLangId); ?>
-                            </li>
-                            
-                            </ul>*/ ?>
+                               <!--<li><i class="icn-like"><img src="<?php echo CONF_WEBROOT_URL; ?>images/eye.svg"></i>500                     Views </li>-->
+                       <?php if ($blogPostData['post_comment_opened']) { ?>
+                       <li><i class="icn-msg">
+                       <img
+                                   src="<?php echo CONF_WEBROOT_URL; ?>images/comments.svg"></i><?php echo $commentsCount,' ',Labels::getLabel('Lbl_Comments', $siteLangId); ?>
+                       </li>
+
+                       </ul>*/ ?>
                         </div> -->
 
                     <?php } ?>
@@ -134,7 +141,7 @@
                             echo $postCommentFrm->getFormHtml(); ?>
                         </div>
 
-                <?php }
+                    <?php }
                 } ?>
             </div>
             <?php if (false === CommonHelper::isAppUser()) {
@@ -144,7 +151,8 @@
     </div>
 </section>
 
-<div class="modal fade" id="socialSharing<?php echo $blogPostData['post_id']; ?>" tabindex="-1" role="dialog" aria-hidden="true">
+<div class="modal fade" id="socialSharing<?php echo $blogPostData['post_id']; ?>" tabindex="-1" role="dialog"
+    aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered" role="document">
         <div class="modal-content">
             <div class="modal-header border-bottom-0">
@@ -155,9 +163,11 @@
                     <h6><?php echo Labels::getLabel('LBL_SHARE_THIS_VIA', $siteLangId); ?></h6>
                     <ul class="social-sharing">
                         <li class="social-facebook">
-                            <a class="social-link st-custom-button" data-network="facebook" data-url="<?php echo UrlHelper::generateFullUrl('Blog', 'postDetail', array($blogPostData['post_id'])) . '/'; ?>">
+                            <a class="social-link st-custom-button" data-network="facebook"
+                                data-url="<?php echo UrlHelper::generateFullUrl('Blog', 'postDetail', array($blogPostData['post_id'])) . '/'; ?>">
                                 <svg class="svg" width="16" height="16">
-                                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#facebook">
+                                    <use
+                                        xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#facebook">
                                     </use>
                                 </svg>
 
@@ -166,7 +176,8 @@
                         <li class="social-twitter">
                             <a class="social-link st-custom-button" data-network="twitter">
                                 <svg class="svg" width="16" height="16">
-                                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#twitter">
+                                    <use
+                                        xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#twitter">
                                     </use>
                                 </svg>
 
@@ -175,7 +186,8 @@
                         <li class="social-pintrest">
                             <a class="social-link st-custom-button" data-network="pinterest">
                                 <svg class="svg" width="16" height="16">
-                                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#pinterest">
+                                    <use
+                                        xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#pinterest">
                                     </use>
                                 </svg>
 
@@ -185,7 +197,8 @@
                             <a class="social-link st-custom-button" data-network="email">
 
                                 <svg class="svg" width="16" height="16">
-                                    <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#envelope">
+                                    <use
+                                        xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#envelope">
                                     </use>
                                 </svg>
 
@@ -198,9 +211,14 @@
                         <span class="copy-input clipboardTextJs">
                             <?php echo UrlHelper::generateFullUrl('Blog', 'postDetail', array($blogPostData['post_id'])); ?>
                         </span>
-                        <button class="copy-btn" type="button" onclick="copyText(this, true)" data-bs-toggle="tooltip" data-placement="top" title="<?php echo Labels::getLabel('MSG_COPY_TO_CLIPBOARD', $siteLangId); ?>" aria-label="<?php echo Labels::getLabel('MSG_COPY_TO_CLIPBOARD', $siteLangId); ?>">
+                        <button class="copy-btn" type="button" onclick="copyText(this, true)" data-bs-toggle="tooltip"
+                            data-placement="top"
+                            title="<?php echo Labels::getLabel('MSG_COPY_TO_CLIPBOARD', $siteLangId); ?>"
+                            aria-label="<?php echo Labels::getLabel('MSG_COPY_TO_CLIPBOARD', $siteLangId); ?>"
+                            data-url="<?php echo UrlHelper::generateFullUrl('Blog', 'postDetail', array($blogPostData['post_id'])); ?>">
                             <svg class="svg" width="18" height="18">
-                                <use xlink:href="<?php echo  CONF_WEBROOT_FRONTEND; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#copy-to-all">
+                                <use
+                                    xlink:href="<?php echo CONF_WEBROOT_FRONTEND; ?>images/retina/sprite.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#copy-to-all">
                                 </use>
                             </svg>
                         </button>
@@ -214,7 +232,7 @@
     <script>
         var boolLoadComments = (<?php echo FatUtility::int($blogPostData['post_comment_opened']); ?>) ? true : false;
         /* for social sticky */
-        $(window).scroll(function() {
+        $(window).scroll(function () {
             body_height = $(".post-data").position();
             scroll_position = $(window).scrollTop();
             if (body_height.top < scroll_position)
