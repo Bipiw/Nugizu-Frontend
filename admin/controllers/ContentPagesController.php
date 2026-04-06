@@ -106,9 +106,9 @@ class ContentPagesController extends ListingBaseController
 
         $fields = $this->getFormColumns();
         $selectedFlds = FatApp::getPostedData('reportColumns', FatUtility::VAR_STRING, '');
-        $selectedFlds = !empty($selectedFlds) ? json_decode($selectedFlds) +  $this->getDefaultColumns() : $this->getDefaultColumns();
+        $selectedFlds = !empty($selectedFlds) ? json_decode($selectedFlds) + $this->getDefaultColumns() : $this->getDefaultColumns();
 
-        $fields =  FilterHelper::parseArrayByKeys($fields, $selectedFlds, true);
+        $fields = FilterHelper::parseArrayByKeys($fields, $selectedFlds, true);
         $allowedKeysForSorting = $this->excludeKeysForSort(array_keys($fields));
         $sortBy = FatApp::getPostedData('sortBy', FatUtility::VAR_STRING, current($allowedKeysForSorting));
         if (!array_key_exists($sortBy, $fields)) {
@@ -421,6 +421,34 @@ class ContentPagesController extends ListingBaseController
             if (false === $updateLangDataobj->updateTranslatedData($recordId, CommonHelper::getDefaultFormLangId())) {
                 LibHelper::exitWithError($updateLangDataobj->getError(), true);
             }
+            $srch = new searchBase(ContentPage::DB_TBL_CONTENT_PAGES_BLOCK_LANG);
+            $srch->doNotCalculateRecords();
+            $srch->doNotLimitRecords();
+            $srch->addMultipleFields(array("cpblocklang_text", 'cpblocklang_block_id'));
+            $srch->addCondition('cpblocklang_cpage_id', '=', 'mysql_func_' . $recordId, 'AND', true);
+            $srch->addCondition('cpblocklang_lang_id', '=', CommonHelper::getDefaultFormLangId());
+            $srchRs = $srch->getResultSet();
+            $blockData = FatApp::getDb()->fetchAll($srchRs, 'cpblocklang_block_id');
+            $languages = Language::getAllNames();
+            unset($languages[CommonHelper::getDefaultFormLangId()]);
+            if (!empty($languages)) {
+                foreach ($languages as $langId => $langName) {
+                    foreach ($blockData as $blockKey => $blockContent) {
+                        $blockContent = $updateLangDataobj->directTranslate(['cpblocklang_text' => $blockContent['cpblocklang_text']], $langId);
+                        if (false === $blockContent) {
+                            LibHelper::exitWithError($updateLangDataobj->getError(), true);
+                        }
+                        $blockContent = current($blockContent);
+                        $dataToUpdate['cpblocklang_text'] = $blockContent['cpblocklang_text'];
+                        $dataToUpdate['cpblocklang_block_id'] = $blockKey;
+
+                        if (!$pageObj->addUpdateContentPageBlocks($langId, $recordId, $dataToUpdate)) {
+                            LibHelper::exitWithError($pageObj->getError(), true);
+                        }
+                    }
+
+                }
+            }
         }
 
         $newTabLangId = 0;
@@ -505,16 +533,18 @@ class ContentPagesController extends ListingBaseController
         $fileHandlerObj = new AttachedFile();
         $fileHandlerObj->deleteFile($file_type, $recordId, 0, 0, $lang_id, $slide_screen);
 
-        if (!$fileHandlerObj->saveAttachment(
-            $_FILES['cropped_image']['tmp_name'],
-            $file_type,
-            $recordId,
-            0,
-            $_FILES['cropped_image']['name'],
-            -1,
-            false,
-            $lang_id,
-        )) {
+        if (
+            !$fileHandlerObj->saveAttachment(
+                $_FILES['cropped_image']['tmp_name'],
+                $file_type,
+                $recordId,
+                0,
+                $_FILES['cropped_image']['name'],
+                -1,
+                false,
+                $lang_id,
+            )
+        ) {
             LibHelper::exitWithError($fileHandlerObj->getError(), true);
         }
 
