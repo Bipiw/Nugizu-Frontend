@@ -66,4 +66,9 @@ class PaytmSettingsController extends PaymentMethodSettingsController
         return $frm;
     }
 
+    public static function getMaskedFieldArray(): array
+    {
+        return ['merchant_key', 'merchant_id', 'merchant_website', 'live_merchant_key', 'live_merchant_id', 'live_merchant_website'];
+    }
+
 }

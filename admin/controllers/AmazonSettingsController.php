@@ -11,4 +11,9 @@ class AmazonSettingsController extends PaymentMethodSettingsController
         $frm->addRequiredField(Labels::getLabel('FRM_CLIENT_ID', $langId), 'amazon_clientId');
         return $frm;
     }
+
+    public static function getMaskedFieldArray(): array
+    {
+        return ['amazon_accessKey', 'amazon_secretKey', 'amazon_clientId', 'amazon_merchantId'];
+    }
 }

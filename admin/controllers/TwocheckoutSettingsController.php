@@ -27,11 +27,16 @@ class TwocheckoutSettingsController extends PaymentMethodSettingsController
             '<span class="form-text text-muted">
                 In case of <strong>Hosted Checkout</strong>, Admin must set <strong>Redirect URL</strong> in which :<br>
                 <strong>Return method : Header Redirect</strong><br>  
-                <strong>Approved URL : ' . UrlHelper::generateFullUrl(self::KEY_NAME . 'Pay', 'callback', [], CONF_WEBROOT_FRONT_URL)  . '</strong><br>
+                <strong>Approved URL : ' . UrlHelper::generateFullUrl(self::KEY_NAME . 'Pay', 'callback', [], CONF_WEBROOT_FRONT_URL) . '</strong><br>
                 Under <strong><a href="https://secure.2checkout.com/cpanel/webhooks_api.php" target="_blank">Integration > Webhooks & API</a></strong> tab find "Redirect URL" section.<br/><br/>
             </span>'
         );
 
         return $frm;
+    }
+
+    public static function getMaskedFieldArray(): array
+    {
+        return ['privateKey', 'publishableKey', 'hashSecretWord', 'sellerId'];
     }
 }

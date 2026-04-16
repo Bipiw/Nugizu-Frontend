@@ -114,7 +114,7 @@ trait PluginHelper
 
         return true;
     }
-    
+
 
     /** updateSettings
      *
@@ -163,5 +163,26 @@ trait PluginHelper
     public function formatOutput(int $status, string $msg, array $data = [], $responseCode = LibHelper::RC_BAD_REQUEST): array
     {
         return LibHelper::formatResponse($status, $msg, $data, $responseCode);
+    }
+
+    public function mask($value, $visibleChars = 4, $minMask = 4)
+    {
+        $length = strlen($value);
+
+        if ($length <= $visibleChars) {
+            return str_repeat('*', $length);
+        }
+
+        $maskCount = max($length - $visibleChars, $minMask);
+        $maskCount = min($maskCount, $length);
+
+        $visiblePart = substr($value, -($length - $maskCount));
+
+        return str_repeat('*', $maskCount) . $visiblePart;
+    }
+
+    public function isMaskedValue($value)
+    {
+        return strpos($value, '*') !== false;
     }
 }

@@ -1,4 +1,3 @@
-
 <?php
 
 class StripeConnectSettingsController extends PaymentMethodSettingsController
@@ -98,5 +97,10 @@ class StripeConnectSettingsController extends PaymentMethodSettingsController
         $envFld->requirements()->addOnChangerequirementUpdate(Plugin::ENV_PRODUCTION, 'eq', 'live_secret_key', $reqLiveSecretKeyFld);
 
         return $frm;
+    }
+
+    public static function getMaskedFieldArray(): array
+    {
+        return ['live_secret_key', 'live_publishable_key', 'live_client_id', 'client_id', 'publishable_key', 'secret_key'];
     }
 }

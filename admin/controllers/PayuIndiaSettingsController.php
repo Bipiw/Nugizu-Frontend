@@ -9,4 +9,9 @@ class PayuIndiaSettingsController extends PaymentMethodSettingsController
         $frm->addRequiredField(Labels::getLabel('FRM_SALT', $langId), 'salt');
         return $frm;
     }
+
+    public static function getMaskedFieldArray(): array
+    {
+        return ['salt', 'merchant_id'];
+    }
 }

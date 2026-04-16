@@ -38,18 +38,24 @@ class PluginSetting
         return (int) $this->pluginId;
     }
 
-    private function delete(): bool
+    private function delete($ignoreFlds = []): bool
     {
         if (1 > $this->pluginId) {
             $this->error = Labels::getLabel('ERR_INVALID_REQUEST', $this->langId);
             return false;
         }
+        $smt = '';
+        if (!empty($ignoreFlds)) {
+            $smtVar = trim(str_repeat('?,', count($ignoreFlds)), ',');
+            $smt = ' and ' . static::DB_TBL_PREFIX . 'key NOT IN (' . $smtVar . ')';
+        }
+
         $statement = [
-            'smt' => static::DB_TBL_PREFIX . 'plugin_id = ? and ' . static::DB_TBL_PREFIX . 'record_id = ?',
-            'vals' => [
+            'smt' => static::DB_TBL_PREFIX . 'plugin_id = ? and ' . static::DB_TBL_PREFIX . 'record_id = ?' . $smt,
+            'vals' => array_merge([
                 $this->pluginId,
                 $this->recordId
-            ]
+            ], $ignoreFlds)
         ];
         if (!FatApp::getDb()->deleteRecords(static::DB_TBL, $statement)) {
             $this->error = FatApp::getDb()->getError();
@@ -75,7 +81,7 @@ class PluginSetting
             $this->error = $srch->getError();
             return false;
         }
-        $row =  FatApp::getDb()->fetchAllAssoc($rs);
+        $row = FatApp::getDb()->fetchAllAssoc($rs);
 
         if (0 < $this->recordId) {
             $settingsData = SellerPlugin::getAttributesByCode($this->recordId, $this->pluginKey, '', $langId, false);
@@ -111,13 +117,13 @@ class PluginSetting
         return true;
     }
 
-    public function save(array $data, array $statement = []): bool
+    public function save(array $data, array $ignoreFlds = []): bool
     {
         if (false === $this->cleanData($data)) {
             return false;
         }
 
-        if (!$this->delete($statement)) {
+        if (!$this->delete($ignoreFlds)) {
             return false;
         }
         foreach ($data as $key => $val) {
@@ -193,7 +199,7 @@ class PluginSetting
                 case static::TYPE_HTML:
                     $html = $attributes['html'] ?? '';
                     if (!empty($html)) {
-                        $frm->addHtml('', $fieldName, $html);
+                        $fld = $frm->addHtml('', $fieldName, $html);
                     }
                     break;
                 case static::TYPE_TEXTAREA:

@@ -50,4 +50,9 @@ class PaygateSettingsController extends PaymentMethodSettingsController
 
         return $frm;
     }
+
+    public static function getMaskedFieldArray(): array
+    {
+        return ['paygate_id', 'encryption_key', 'live_paygate_id', 'live_encryption_key'];
+    }
 }

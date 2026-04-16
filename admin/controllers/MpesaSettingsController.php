@@ -55,4 +55,9 @@ class MpesaSettingsController extends PaymentMethodSettingsController
 
         return $frm;
     }
+
+    public static function getMaskedFieldArray(): array
+    {
+        return ['consumer_key', 'consumer_secret', 'account_reference', 'shortcode', 'passkey', 'live_shortcode', 'live_passkey'];
+    }
 }

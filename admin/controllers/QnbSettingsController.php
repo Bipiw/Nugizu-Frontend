@@ -16,4 +16,8 @@ class QnbSettingsController extends PaymentMethodSettingsController
         return $frm;
     }
 
+    public static function getMaskedFieldArray(): array
+    {
+        return ['merchant_password', 'user_password', 'user_code'];
+    }
 }

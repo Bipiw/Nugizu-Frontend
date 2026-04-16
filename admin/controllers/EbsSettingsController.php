@@ -9,4 +9,9 @@ class EbsSettingsController extends PaymentMethodSettingsController
         $frm->addRequiredField(Labels::getLabel('FRM_SECRET_KEY', $langId), 'secretKey');
         return $frm;
     }
+
+    public static function getMaskedFieldArray(): array
+    {
+        return ['accountId', 'secretKey'];
+    }
 }

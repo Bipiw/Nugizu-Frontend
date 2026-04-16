@@ -20,4 +20,9 @@ class DeepAISettingsController extends ArtificialIntelligenceSettingsController
             ]
         ];
     }
+
+    public static function getMaskedFieldArray(): array
+    {
+        return ['api_key'];
+    }
 }

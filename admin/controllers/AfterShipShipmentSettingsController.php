@@ -1,6 +1,6 @@
 <?php
 
-class AfterShipShipmentSettingsController  extends ShipmentSettingsController
+class AfterShipShipmentSettingsController extends ShipmentSettingsController
 {
     public static function getConfigurationKeys()
     {
@@ -11,5 +11,10 @@ class AfterShipShipmentSettingsController  extends ShipmentSettingsController
                 'label' => "Api Key",
             ]
         ];
+    }
+
+    public static function getMaskedFieldArray(): array
+    {
+        return ['api_key'];
     }
 }

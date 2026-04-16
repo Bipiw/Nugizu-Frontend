@@ -40,6 +40,25 @@ class PluginSettingController extends ListingBaseController
             $msg = empty($pluginSetting->getError()) ? Labels::getLabel('ERR_SETTINGS_NOT_AVALIABLE_FOR_THIS_PLUGIN', $this->siteLangId) : $pluginSetting->getError();
             LibHelper::exitWithError($msg, true);
         }
+        $class = get_called_class();
+        if (method_exists($class, 'getConfigurationKeys')) {
+            $requirements = $class::getConfigurationKeys($this->siteLangId);
+
+            foreach ($requirements as $key => $value) {
+                if (isset($value['masking']) && $value['masking']) {
+                    if (isset($settings[$key])) {
+                        $settings[$key] = $this->mask($settings[$key]);
+                    }
+                }
+            }
+        } elseif (method_exists($class, 'getMaskedFieldArray')) {
+            $maskedFields = $class::getMaskedFieldArray();
+            foreach ($maskedFields as $key) {
+                if (isset($settings[$key])) {
+                    $settings[$key] = $this->mask($settings[$key]);
+                }
+            }
+        }
         $this->frmObj->fill($settings);
         $identifier = isset($settings['plugin_identifier']) ? $settings['plugin_identifier'] : '';
         $this->set('frm', $this->frmObj);
@@ -59,6 +78,28 @@ class PluginSettingController extends ListingBaseController
         }
         $post = array_map('trim', $post);
 
+        $ignoreFlds = [];
+        $class = get_called_class();
+        if (method_exists($class, 'getConfigurationKeys')) {
+            $requirements = $class::getConfigurationKeys();
+            foreach ($requirements as $key => $value) {
+                if (isset($value['masking']) && $value['masking']) {
+                    if ($this->isMaskedValue($post[$key])) {
+                        $ignoreFlds[] = $key;
+                        unset($post[$key]);
+                    }
+                }
+            }
+        } elseif (method_exists($class, 'getMaskedFieldArray')) {
+            $maskedFields = $class::getMaskedFieldArray();
+            foreach ($maskedFields as $key) {
+                if ($this->isMaskedValue($post[$key])) {
+                    $ignoreFlds[] = $key;
+                    unset($post[$key]);
+                }
+            }
+        }
+
         $keyName = FatApp::getPostedData('keyName', FatUtility::VAR_STRING, '');
         if (empty($keyName)) {
             LibHelper::dieJsonError(Labels::getLabel('ERR_INVALID_KEY_NAME'));
@@ -70,7 +111,7 @@ class PluginSettingController extends ListingBaseController
             $error = !empty($error) ? $error : Labels::getLabel('LBL_UNABLE_TO_LOCATE_REQUIRED_FILE.');
             FatUtility::dieJsonError($error);
         }
-        
+
         if (false === $plugin->validateKeys($post)) {
             if (empty($error)) {
                 $error = $plugin->getError();
@@ -84,7 +125,7 @@ class PluginSettingController extends ListingBaseController
         }
 
         $pluginSetting = new PluginSetting($post["plugin_id"]);
-        if (!$pluginSetting->save($post)) {
+        if (!$pluginSetting->save($post, $ignoreFlds)) {
             LibHelper::exitWithError($pluginSetting->getError(), true);
         }
 
@@ -99,7 +140,7 @@ class PluginSettingController extends ListingBaseController
 
         $plugin = Plugin::getAttributesById($post["plugin_id"], ['plugin_type', 'plugin_active']);
         if (Plugin::TYPE_SHIPPING_SERVICES == $plugin['plugin_type'] && $plugin['plugin_active'] == PLugin::ACTIVE) {
-            $msg .=  ' ' . Labels::getLabel('MSG_PLEASE_SYNC_THE_CARRIERS.', $this->siteLangId);
+            $msg .= ' ' . Labels::getLabel('MSG_PLEASE_SYNC_THE_CARRIERS.', $this->siteLangId);
         }
 
         $this->set('msg', $msg);

@@ -55,4 +55,9 @@ class PayfastSettingsController extends PaymentMethodSettingsController
 
         return $frm;
     }
+
+    public static function getMaskedFieldArray(): array
+    {
+        return ['passphrase', 'signature', 'merchant_id', 'merchant_key', 'live_merchant_id', 'live_merchant_key'];
+    }
 }

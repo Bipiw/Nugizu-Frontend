@@ -21,6 +21,7 @@ class Paytm extends PaymentMethodBase
     private $merchant_website = '';
     private $apiUrl = '';
     private $response = '';
+    private $env = 0;
 
     private const TEST_URL = 'https://securegw-stage.paytm.in/theia/api/v1/';
     private const LIVE_URL = 'https://securegw.paytm.in/theia/api/v1/';

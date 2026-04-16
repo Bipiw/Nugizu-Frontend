@@ -9,6 +9,7 @@ class FixerCurrencyConverterSettingsController extends CurrencyApiSettingsContro
                 'type' => PluginSetting::TYPE_STRING,
                 'required' => true,
                 'label' => "Access Key",
+                'masking' => true
             ]
         ];
     }

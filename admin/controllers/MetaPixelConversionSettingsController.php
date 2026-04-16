@@ -15,4 +15,9 @@ class MetaPixelConversionSettingsController extends PluginSettingController
         return $frm;
 
     }
+
+    public static function getMaskedFieldArray(): array
+    {
+        return ['pixel_id', 'pixel_secret', 'pixel_advertiser_id', 'pixel_app_id', 'pixel_access_token'];
+    }
 }

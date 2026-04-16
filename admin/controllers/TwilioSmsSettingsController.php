@@ -9,11 +9,13 @@ class TwilioSmsSettingsController extends SmsNotificationSettingsController
                 'type' => PluginSetting::TYPE_STRING,
                 'required' => true,
                 'label' => "Account Sid",
+                'masking' => true,
             ],
             'auth_token' => [
                 'type' => PluginSetting::TYPE_STRING,
                 'required' => true,
                 'label' => "Auth Token",
+                'masking' => true,
             ],
             'sender_id' => [
                 'type' => PluginSetting::TYPE_STRING,

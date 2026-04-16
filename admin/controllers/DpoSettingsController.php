@@ -50,4 +50,9 @@ class DpoSettingsController extends PaymentMethodSettingsController
 
         return $frm;
     }
+
+    public static function getMaskedFieldArray(): array
+    {
+        return ['company_token', 'service_type', 'live_company_token', 'live_service_type'];
+    }
 }

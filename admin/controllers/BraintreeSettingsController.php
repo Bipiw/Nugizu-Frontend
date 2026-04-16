@@ -10,4 +10,9 @@ class BraintreeSettingsController extends PaymentMethodSettingsController
         $frm->addRequiredField(Labels::getLabel('FRM_PRIVATE_KEY', $langId), 'private_key');
         return $frm;
     }
+
+    public static function getMaskedFieldArray(): array
+    {
+        return ['merchant_id', 'public_key', 'private_key'];
+    }
 }

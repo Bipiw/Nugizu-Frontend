@@ -20,4 +20,9 @@ class DeepSeekSettingsController extends PluginSettingController
             ]
         ];
     }
+
+    public static function getMaskedFieldArray(): array
+    {
+        return ['api_key'];
+    }
 }

@@ -10,7 +10,8 @@ class FcmPushNotificationSettingsController extends PushNotificationSettingsCont
                 'type' => PluginSetting::TYPE_TEXTAREA,
                 'label' => Labels::getLabel('FRM_FIREBASE_SERVICE_ACCOUNT_PRIVATE_KEY_JSON'),
                 'required' => true,
-                'htmlAfterField' => $htmlAfterField
+                'htmlAfterField' => $htmlAfterField,
+                'masking' => true
             ]
         ];
     }

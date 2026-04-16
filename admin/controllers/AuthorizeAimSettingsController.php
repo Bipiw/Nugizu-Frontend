@@ -10,4 +10,9 @@ class AuthorizeAimSettingsController extends PaymentMethodSettingsController
         $frm->addRequiredField(Labels::getLabel('FRM_SIGNATURE_KEY', $langId), 'signature_key');
         return $frm;
     }
+
+    public static function getMaskedFieldArray(): array
+    {
+        return ['login_id', 'transaction_key', 'signature_key'];
+    }
 }
