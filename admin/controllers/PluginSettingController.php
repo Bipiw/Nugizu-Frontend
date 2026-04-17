@@ -47,7 +47,7 @@ class PluginSettingController extends ListingBaseController
             foreach ($requirements as $key => $value) {
                 if (isset($value['masking']) && $value['masking']) {
                     if (isset($settings[$key])) {
-                        $settings[$key] = $this->mask($settings[$key]);
+                        $settings[$key] = Plugin::mask($settings[$key]);
                     }
                 }
             }
@@ -55,7 +55,7 @@ class PluginSettingController extends ListingBaseController
             $maskedFields = $class::getMaskedFieldArray();
             foreach ($maskedFields as $key) {
                 if (isset($settings[$key])) {
-                    $settings[$key] = $this->mask($settings[$key]);
+                    $settings[$key] = Plugin::mask($settings[$key]);
                 }
             }
         }
@@ -84,7 +84,7 @@ class PluginSettingController extends ListingBaseController
             $requirements = $class::getConfigurationKeys();
             foreach ($requirements as $key => $value) {
                 if (isset($value['masking']) && $value['masking']) {
-                    if ($this->isMaskedValue($post[$key])) {
+                    if (Plugin::isMaskedValue($post[$key])) {
                         $ignoreFlds[] = $key;
                         unset($post[$key]);
                     }
@@ -93,7 +93,7 @@ class PluginSettingController extends ListingBaseController
         } elseif (method_exists($class, 'getMaskedFieldArray')) {
             $maskedFields = $class::getMaskedFieldArray();
             foreach ($maskedFields as $key) {
-                if ($this->isMaskedValue($post[$key])) {
+                if (Plugin::isMaskedValue($post[$key])) {
                     $ignoreFlds[] = $key;
                     unset($post[$key]);
                 }
