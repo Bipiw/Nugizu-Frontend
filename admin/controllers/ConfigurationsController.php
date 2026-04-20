@@ -254,7 +254,7 @@ class ConfigurationsController extends ListingBaseController
         }
         $maskedFlds = Configurations::getMaskedFldArray();
         foreach ($maskedFlds as $fld) {
-            if (Plugin::isMaskedValue($post[$fld])) {
+            if (isset($post[$fld]) && Plugin::isMaskedValue($post[$fld])) {
                 unset($post[$fld]);
             }
         }
