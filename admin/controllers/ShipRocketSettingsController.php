@@ -19,4 +19,9 @@ class ShipRocketSettingsController extends ShippingServicesSettingsController
         HtmlHelper::configureSwitchForCheckbox($fld);
         return $frm;
     }
+
+    public static function getMaskedFieldArray(): array
+    {
+        return ['email', 'password'];
+    }
 }

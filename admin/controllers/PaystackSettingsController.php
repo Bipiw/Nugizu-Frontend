@@ -50,4 +50,9 @@ class PaystackSettingsController extends PaymentMethodSettingsController
 
         return $frm;
     }
+
+    public static function getMaskedFieldArray(): array
+    {
+        return ['secret_key', 'public_key', 'live_secret_key', 'live_public_key'];
+    }
 }

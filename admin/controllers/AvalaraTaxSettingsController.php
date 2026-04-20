@@ -10,11 +10,13 @@ class AvalaraTaxSettingsController extends TaxSettingsController
                 'type' => PluginSetting::TYPE_STRING,
                 'required' => true,
                 'label' => "Account Number",
+                'masking' => true,
             ],
             'license_key' => [
                 'type' => PluginSetting::TYPE_STRING,
                 'required' => false,
                 'label' => "License Key",
+                'masking' => true,
             ],
             'company_code' => [
                 'type' => PluginSetting::TYPE_STRING,

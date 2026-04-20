@@ -1,6 +1,6 @@
 <?php
 
-class AfterShipShipmentSettingsController  extends ShipmentSettingsController
+class AfterShipShipmentSettingsController extends ShipmentSettingsController
 {
     public static function getConfigurationKeys()
     {
@@ -9,6 +9,7 @@ class AfterShipShipmentSettingsController  extends ShipmentSettingsController
                 'type' => PluginSetting::TYPE_STRING,
                 'required' => true,
                 'label' => "Api Key",
+                'masking' => true,
             ]
         ];
     }

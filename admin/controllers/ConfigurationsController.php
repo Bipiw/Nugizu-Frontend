@@ -66,6 +66,13 @@ class ConfigurationsController extends ListingBaseController
             unset($record['CONF_SITE_PHONE_DCODE']);
         }
 
+        $maskedFlds = Configurations::getMaskedFldArray();
+        foreach ($maskedFlds as $fld) {
+            if (isset($record[$fld])) {
+                $record[$fld] = Plugin::mask($record[$fld]);
+            }
+        }
+
         $frm->fill(($record + $arrayValues));
 
         $this->set('frm', $frm);
@@ -113,7 +120,7 @@ class ConfigurationsController extends ListingBaseController
         $this->objPrivilege->canEditGeneralSettings();
 
         $post = FatApp::getPostedData();
-        $langId  = FatApp::getPostedData('lang_id', FatUtility::VAR_INT, 0);
+        $langId = FatApp::getPostedData('lang_id', FatUtility::VAR_INT, 0);
         $user_state_id = 0;
         if (isset($post['CONF_STATE'])) {
             $user_state_id = FatUtility::int($post['CONF_STATE']);
@@ -245,7 +252,13 @@ class ConfigurationsController extends ListingBaseController
         if (false == CONF_DEVELOPMENT_MODE) {
             unset($post['CONF_DEFAULT_SITE_LANG']); /* Restrict to update default site language. */
         }
-
+        $maskedFlds = Configurations::getMaskedFldArray();
+        foreach ($maskedFlds as $fld) {
+            if (isset($post[$fld]) && Plugin::isMaskedValue($post[$fld])) {
+                unset($post[$fld]);
+            }
+        }
+       
         if (!$record->update($post)) {
             LibHelper::exitWithError($record->getError(), true);
         }
@@ -261,7 +274,7 @@ class ConfigurationsController extends ListingBaseController
         $this->objPrivilege->canEditGeneralSettings();
 
         $post = FatApp::getPostedData();
-        $langId  = FatApp::getPostedData('lang_id', FatUtility::VAR_INT, 0);
+        $langId = FatApp::getPostedData('lang_id', FatUtility::VAR_INT, 0);
         if (1 > $langId) {
             LibHelper::exitWithError($this->str_invalid_request, true);
         }
@@ -426,7 +439,7 @@ class ConfigurationsController extends ListingBaseController
                 $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel("FRM_SELECT_THE_PAGE_THAT_DESCRIBES_YOUR_COMPANY_AND_ITS_MISSION.", $langId) . "</span>";
                 $fld = $frm->addSelectBox(Labels::getLabel('FRM_PRIVACY_POLICY_PAGE', $langId), 'CONF_PRIVACY_POLICY_PAGE', $cpagesArr, '', [], Labels::getLabel('FRM_SELECT', $langId));
                 $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel("FRM_SELECT_THE_PAGE_THAT_OUTLINES_YOUR_DATA_PRIVACY_POLICIES.", $langId) . "</span>";
-                $fld =  $frm->addSelectBox(Labels::getLabel('FRM_TERMS_AND_CONDITIONS_PAGE', $langId), 'CONF_TERMS_AND_CONDITIONS_PAGE', $cpagesArr, '', [], Labels::getLabel('FRM_SELECT', $langId));
+                $fld = $frm->addSelectBox(Labels::getLabel('FRM_TERMS_AND_CONDITIONS_PAGE', $langId), 'CONF_TERMS_AND_CONDITIONS_PAGE', $cpagesArr, '', [], Labels::getLabel('FRM_SELECT', $langId));
                 $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel("FRM_SELECT_THE_PAGE_CONTAINING_YOUR_STORE’S_TERMS_AND_CONDITIONS.", $langId) . "</span>";
                 $fld = $frm->addSelectBox(Labels::getLabel('FRM_GDPR_POLICY_PAGE', $langId), 'CONF_GDPR_POLICY_PAGE', $cpagesArr, '', [], Labels::getLabel('FRM_SELECT', $langId));
                 $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel("FRM_SELECT_THE_PAGE_DETAILING_GDPR_COMPLIANCE_AND_USER_RIGHTS.", $langId) . "</span>";
@@ -1199,7 +1212,7 @@ class ConfigurationsController extends ListingBaseController
                 $fld = $frm->addIntegerField(Labels::getLabel("FRM_REWARD_POINT_VALIDITY", $langId), 'CONF_REWARDS_VALIDITY_ON_PURCHASE');
                 $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel("FRM_REWARD_POINT_VALIDITY_IN_DAYS_FROM_DATE_OF_CREDIT", $langId) . "</span>";
                 $fld = $frm->addHtml('', 'rewardSetting', '<label class="label"></label><a class="btn btn-underline" href="' . UrlHelper::generateUrl('rewardsOnPurchase') . '">' . Labels::getLabel("LBL_REWARD_ON_PURCHASE_CRITERIA", $langId) . '</a>');
-                $fld =  $frm->addCheckBox(
+                $fld = $frm->addCheckBox(
                     Labels::getLabel("FRM_ENABLE_BIRTHDAY_DISCOUNT", $langId),
                     'CONF_ENABLE_BIRTHDAY_DISCOUNT_REWARDS',
                     1,
@@ -1508,7 +1521,7 @@ class ConfigurationsController extends ListingBaseController
                 $fld = $frm->addHtml('', 'seperator', '<div class="separator separator-dashed my-2"></div>');
                 $fld->developerTags['colWidthValues'] = [null, '12', null, null];
 
-                $fld =  $frm->addHtml('', 'GoogleReCaptcha', '<h3 class="form-section-head">' . Labels::getLabel("FRM_GOOGLE_RECAPTCHA_V3", $langId) . '</h3>');
+                $fld = $frm->addHtml('', 'GoogleReCaptcha', '<h3 class="form-section-head">' . Labels::getLabel("FRM_GOOGLE_RECAPTCHA_V3", $langId) . '</h3>');
                 $fld->developerTags['colWidthValues'] = [null, '12', null, null];
                 $fld = $frm->addTextBox(Labels::getLabel("FRM_SITE_KEY", $langId), 'CONF_RECAPTCHA_SITEKEY');
                 $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel("FRM_THIS_IS_THE_APPLICATION_SITE_KEY_USED_FOR_GOOGLE_RECAPTCHA.", $langId) . "</span>";
@@ -1516,7 +1529,7 @@ class ConfigurationsController extends ListingBaseController
                 $fld = $frm->addTextBox(Labels::getLabel("FRM_SECRET_KEY", $langId), 'CONF_RECAPTCHA_SECRETKEY');
                 $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel("FRM_THIS_IS_THE_APPLICATION_SECRET_KEY_USED_FOR_GOOGLE_RECAPTCHA.", $langId) . "</span>";
 
-                $fld =  $frm->addHtml('', 'Translatorseperator', '<div class="separator separator-dashed my-2"></div>');
+                $fld = $frm->addHtml('', 'Translatorseperator', '<div class="separator separator-dashed my-2"></div>');
                 $fld->developerTags['colWidthValues'] = [null, '12', null, null];
 
                 $fld = $frm->addHtml('', 'Microsoft Translator Text API', '<h3 class="form-section-head">' . Labels::getLabel("FRM_MICROSOFT_TRANSLATOR_TEXT_API", $langId) . '</h3>');
@@ -1528,7 +1541,7 @@ class ConfigurationsController extends ListingBaseController
                 $fld = $frm->addTextBox(Labels::getLabel("FRM_SUBSCRIPTION_KEY_REGION", $langId), 'CONF_TRANSLATOR_SUBSCRIPTION_KEY_REGION');
                 $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel("FRM_MICROSOFT_TRANSLATOR_TEXT_API_3.0_SUBSCRIPTION_KEY_REGION_(OPTIONAL).", $langId) . "</span>";
 
-                $fld =  $frm->addHtml('', 'JWPlayerseperator', '<div class="separator separator-dashed my-2"></div>');
+                $fld = $frm->addHtml('', 'JWPlayerseperator', '<div class="separator separator-dashed my-2"></div>');
                 $fld->developerTags['colWidthValues'] = [null, '12', null, null];
                 /* JW player Settings */
                 $frm->addHtml('', 'JWPlayerSettings', '<h3 class="form-section-head">' . Labels::getLabel("FRM_JW_PLAYER_SETTINGS", $langId) . '</h3>');
@@ -1574,7 +1587,7 @@ class ConfigurationsController extends ListingBaseController
                 $fld->requirements()->setIntPositive();
                 $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel("FRM_REFERRAL_REWARD_POINTS_VALIDITY_IN_DAYS_FROM_THE_DATE_OF_CREDIT", $langId) . "</span>";
 
-                $fld =  $frm->addHtml('', 'RewardsonPurchase', '<div class="separator separator-dashed my-2"></div><h3 class="form-section-head">' . Labels::getLabel("FRM_REWARD_BENEFITS_ON_FIRST_PURCHASE_(_APPLICABLE_FOR_WEB_INTERFACE_ONLY_)", $langId) . '</h3>');
+                $fld = $frm->addHtml('', 'RewardsonPurchase', '<div class="separator separator-dashed my-2"></div><h3 class="form-section-head">' . Labels::getLabel("FRM_REWARD_BENEFITS_ON_FIRST_PURCHASE_(_APPLICABLE_FOR_WEB_INTERFACE_ONLY_)", $langId) . '</h3>');
                 $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel("FRM_REWARD_BENEFITS_ON_FIRST_PURCHASE_(_APPLICABLE_FOR_WEB_INTERFACE_ONLY_)_INFO_TEXT", $langId) . "</span>";
                 $fld->developerTags['colWidthValues'] = [null, '12', null, null];
 
@@ -1611,7 +1624,7 @@ class ConfigurationsController extends ListingBaseController
                 $fld = $frm->addSelectBox(Labels::getLabel("FRM_DISCOUNT_IN", $langId), 'CONF_FIRST_TIME_BUYER_COUPON_IN_PERCENT', $percentageFlatArr, '', array('class' => 'discountInJs'), '');
                 $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel("FRM_CHOOSE_THE_TYPE_OF_DISCOUNT_TO_OFFER:_A_FIXED_AMOUNT_OR_A_PERCENTAGE.", $langId) . "</span>";
 
-                $fld =  $frm->addTextBox(Labels::getLabel("FRM_DISCOUNT_VALUE", $langId), 'CONF_FIRST_TIME_BUYER_COUPON_DISCOUNT_VALUE');
+                $fld = $frm->addTextBox(Labels::getLabel("FRM_DISCOUNT_VALUE", $langId), 'CONF_FIRST_TIME_BUYER_COUPON_DISCOUNT_VALUE');
                 $fld->requirements()->setPositive();
                 $fld->htmlAfterField = "<span class='form-text text-muted'>" . Labels::getLabel("FRM_ENTER_THE_DISCOUNT_VALUE_(BASED_ON_THE_TYPE_SELECTED,_IT_WILL_BE_EITHER_10_OR_10%).", $langId) . "</span>";
 
@@ -1754,7 +1767,7 @@ class ConfigurationsController extends ListingBaseController
                 HtmlHelper::configureSwitchForCheckbox($broadcastfld);
 
                 $deliveryTypeArr = SellerProduct::getDeliveryTypeArr($langId);
-                $fld =  $frm->addSelectBox(Labels::getLabel('FRM_DELIVERY_TYPE', $langId), 'CONF_DELIVERY_TYPE', $deliveryTypeArr, applicationConstants::NO, array(), '');
+                $fld = $frm->addSelectBox(Labels::getLabel('FRM_DELIVERY_TYPE', $langId), 'CONF_DELIVERY_TYPE', $deliveryTypeArr, applicationConstants::NO, array(), '');
                 $fld->htmlAfterField = '<span class="form-text text-muted">' . Labels::getLabel("MSG_WHEN_DELIVERY_HANDLED_BY_ADMIN", $langId) . '</span>';
 
                 $handlingTypeFld = $frm->addSelectBox(Labels::getLabel("FRM_DELIVERY_HANDLING_TYPE", $langId), 'CONF_DELIVERY_HANDLING_TYPE', Shipping::deliveryHandlingTypeArr($langId), '', ['class' => 'fieldsVisibilityJs'], '');
@@ -1884,7 +1897,7 @@ class ConfigurationsController extends ListingBaseController
                     if (AttachedFile::FILE_ATTACHMENT_TYPE_OTHER == $fileData['afile_attachment_type']) {
                         $imgUrl = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'siteAdminLogo', array($langId)) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
                     }
-                    $imageArr = ['name' =>  $fileData['afile_name'], 'url' => $imgUrl];
+                    $imageArr = ['name' => $fileData['afile_name'], 'url' => $imgUrl];
                 }
                 break;
             case AttachedFile::FILETYPE_FRONT_LOGO:
@@ -1894,7 +1907,7 @@ class ConfigurationsController extends ListingBaseController
                     if (AttachedFile::FILE_ATTACHMENT_TYPE_OTHER == $fileData['afile_attachment_type']) {
                         $imgUrl = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'siteLogo', array($langId), CONF_WEBROOT_FRONT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
                     }
-                    $imageArr = ['name' =>  $fileData['afile_name'], 'url' => $imgUrl];
+                    $imageArr = ['name' => $fileData['afile_name'], 'url' => $imgUrl];
                 }
                 break;
             case AttachedFile::FILETYPE_FAVICON:
@@ -1902,7 +1915,7 @@ class ConfigurationsController extends ListingBaseController
                 $imageDisclaimer = Labels::getLabel("LBL_WEBSITE_FAVICON_IMAGE_DISCLAIMER", $langId);
                 if (0 < $fileData['afile_id']) {
                     $imgUrl = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'favicon', array($langId), CONF_WEBROOT_FRONT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
-                    $imageArr = ['name' =>  $fileData['afile_name'], 'url' => $imgUrl];
+                    $imageArr = ['name' => $fileData['afile_name'], 'url' => $imgUrl];
                 }
                 $width = $height = 16;
                 break;
@@ -1913,7 +1926,7 @@ class ConfigurationsController extends ListingBaseController
                     if (AttachedFile::FILE_ATTACHMENT_TYPE_OTHER == $fileData['afile_attachment_type']) {
                         $imgUrl = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'socialFeed', array($langId, ImageDimension::VIEW_THUMB), CONF_WEBROOT_FRONT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
                     }
-                    $imageArr = ['name' =>  $fileData['afile_name'], 'url' => $imgUrl];
+                    $imageArr = ['name' => $fileData['afile_name'], 'url' => $imgUrl];
                 }
                 $width = 160;
                 $height = 240;
@@ -1925,7 +1938,7 @@ class ConfigurationsController extends ListingBaseController
                     if (AttachedFile::FILE_ATTACHMENT_TYPE_OTHER == $fileData['afile_attachment_type']) {
                         $imgUrl = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'paymentPageLogo', array($langId, ImageDimension::VIEW_THUMB), CONF_WEBROOT_FRONT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
                     }
-                    $imageArr = ['name' =>  $fileData['afile_name'], 'url' => $imgUrl];
+                    $imageArr = ['name' => $fileData['afile_name'], 'url' => $imgUrl];
                 }
                 break;
             case AttachedFile::FILETYPE_WATERMARK_IMAGE:
@@ -1933,7 +1946,7 @@ class ConfigurationsController extends ListingBaseController
                 $imageDisclaimer = Labels::getLabel('LBL_WATERMARK_IMAGE_DISCLAIMER', $langId);
                 if (0 < $fileData['afile_id']) {
                     $imgUrl = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'watermarkImage', array($langId, ImageDimension::VIEW_THUMB), CONF_WEBROOT_FRONT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
-                    $imageArr = ['name' =>  $fileData['afile_name'], 'url' => $imgUrl];
+                    $imageArr = ['name' => $fileData['afile_name'], 'url' => $imgUrl];
                 }
                 $width = 120;
                 $height = 90;
@@ -1943,7 +1956,7 @@ class ConfigurationsController extends ListingBaseController
                 $imageDisclaimer = Labels::getLabel("LBL_APPLE_TOUCH_ICON_IMAGE_DISCLAIMER", $langId);
                 if (0 < $fileData['afile_id']) {
                     $imgUrl = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'appleTouchIcon', array($langId, ImageDimension::VIEW_THUMB), CONF_WEBROOT_FRONT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
-                    $imageArr = ['name' =>  $fileData['afile_name'], 'url' => $imgUrl];
+                    $imageArr = ['name' => $fileData['afile_name'], 'url' => $imgUrl];
                 }
                 $width = $height = 152;
                 break;
@@ -1954,7 +1967,7 @@ class ConfigurationsController extends ListingBaseController
                     if (AttachedFile::FILE_ATTACHMENT_TYPE_OTHER == $fileData['afile_attachment_type']) {
                         $imgUrl = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'mobileLogo', array($langId, ImageDimension::VIEW_THUMB), CONF_WEBROOT_FRONT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
                     }
-                    $imageArr = ['name' =>  $fileData['afile_name'], 'url' => $imgUrl];
+                    $imageArr = ['name' => $fileData['afile_name'], 'url' => $imgUrl];
                 }
                 $width = 168;
                 $height = 37;
@@ -1964,7 +1977,7 @@ class ConfigurationsController extends ListingBaseController
                 $imageDisclaimer = Labels::getLabel('LBL_FIRST_PURCHASE_DISCOUNT_IMAGE_DISCLAIMER', $langId);
                 if (0 < $fileData['afile_id']) {
                     $imgUrl = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'firstPurchaseCoupon', array($langId, ImageDimension::VIEW_THUMB), CONF_WEBROOT_FRONT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
-                    $imageArr = ['name' =>  $fileData['afile_name'], 'url' => $imgUrl];
+                    $imageArr = ['name' => $fileData['afile_name'], 'url' => $imgUrl];
                 }
                 $width = $height = 120;
                 break;
@@ -1975,7 +1988,7 @@ class ConfigurationsController extends ListingBaseController
                     if (AttachedFile::FILE_ATTACHMENT_TYPE_OTHER == $fileData['afile_attachment_type']) {
                         $imgUrl = UrlHelper::getCachedUrl(UrlHelper::generateFullFileUrl('Image', 'metaImage', array($langId, ImageDimension::VIEW_THUMB), CONF_WEBROOT_FRONT_URL) . $uploadedTime, CONF_IMG_CACHE_TIME, '.jpg');
                     }
-                    $imageArr = ['name' =>  $fileData['afile_name'], 'url' => $imgUrl, 'ratio_type' => $fileData['afile_aspect_ratio']];
+                    $imageArr = ['name' => $fileData['afile_name'], 'url' => $imgUrl, 'ratio_type' => $fileData['afile_aspect_ratio']];
                 }
                 $width = $height = 150;
                 $hasRatio = true;

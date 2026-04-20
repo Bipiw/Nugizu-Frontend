@@ -1,4 +1,3 @@
-
 <?php
 
 use Curl\Curl;
@@ -11,6 +10,8 @@ class Yoco extends PaymentMethodBase
     private $publicKey;
     private $secretKey;
     private $response;
+    private $requiredKeys;
+    private $environment;
 
     /**
      * __construct

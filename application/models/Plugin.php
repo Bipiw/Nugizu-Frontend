@@ -414,18 +414,52 @@ class Plugin extends PluginCommon
                 'conf_name' => 'CONF_DEFAULT_PLUGIN_' . $typeId,
                 'conf_val' => $kingPin
             ];
-            if (false === $db->insertFromArray(
-                'tbl_configurations',
-                $assignValues,
-                false,
-                array(),
-                $assignValues
-            )) {
+            if (
+                false === $db->insertFromArray(
+                    'tbl_configurations',
+                    $assignValues,
+                    false,
+                    array(),
+                    $assignValues
+                )
+            ) {
                 $error = $db->getError();
                 return false;
             }
         }
         return true;
+    }
+
+    public static function mask($value, $maskChar = '*')
+    {
+        $length = strlen($value);
+
+        // 1. Very short (1–4 chars) → fully mask
+        if ($length <= 4) {
+            return str_repeat($maskChar, $length);
+        }
+
+        // 2. Short (5–8 chars) → show only last 2 chars
+        if ($length <= 8) {
+            return str_repeat($maskChar, $length - 2) . substr($value, -2);
+        }
+
+        // 3. Medium (9–12 chars) → first 3 + last 3
+        if ($length <= 12) {
+            return substr($value, 0, 3)
+                . str_repeat($maskChar, $length - 6)
+                . substr($value, -3);
+        }
+
+        // 4. Long (13+ chars) → first 4 + last 4
+        return substr($value, 0, 4)
+            . str_repeat($maskChar, $length - 8)
+            . substr($value, -6);
+    }
+
+    public static function isMaskedValue($value)
+    {
+        return strpos($value, '*') !== false;
     }
 
     public static function isSplitPaymentEnabled(int $langId): bool

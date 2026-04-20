@@ -68,6 +68,7 @@ $(document).ajaxComplete(function () {
         var keyName = frm.keyName.value;
         $.ykmodal(fcom.getLoader());
         fcom.updateWithAjax(fcom.makeUrl(keyName + 'Settings', 'setup'), data, function (t) {
+            editSettingForm(keyName);
             fcom.displaySuccessMessage(t.msg);
             fcom.removeLoader();
         });

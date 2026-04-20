@@ -11,7 +11,15 @@ class ShipStationShippingSettingsController extends ShippingServicesSettingsCont
         $frm->addRequiredField(Labels::getLabel('FRM_API_KEY', $langId), 'api_key');
         $frm->addRequiredField(Labels::getLabel('FRM_API_SECRET_KEY', $langId), 'api_secret_key');
         $fld = $frm->addHtml('', 'sync_address', HtmlHelper::addButtonHtml(Labels::getLabel("BTN_SYNC_DEFAULT_ADDRESS", $langId), 'button', 'sync_address', 'btn btn-outline-brand', 'syncDefaultAddressId()'));
-        $fld->htmlAfterField ='<p class="form-text">' . Labels::getLabel('LBL_SYNC_SHIPSTATION_DEFAULT_ADDRESS_DESCRIPTION') . '</p>';
+        $fld->htmlAfterField = '<p class="form-text">' . Labels::getLabel('LBL_SYNC_SHIPSTATION_DEFAULT_ADDRESS_DESCRIPTION') . '</p>';
         return $frm;
+    }
+
+    public static function getMaskedFieldArray()
+    {
+        return [
+            'api_key',
+            'api_secret_key'
+        ];
     }
 }

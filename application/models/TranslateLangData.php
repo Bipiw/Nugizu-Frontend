@@ -171,7 +171,7 @@ class TranslateLangData
                     $value = preg_replace('/""(.*?)""/', '"$1"', $value);
                 }
             }
-            
+
             $translatedDataToUpdate[$langArr[$lang]] = array_merge($langRecordData, $dataToupdate);
         }
         return $translatedDataToUpdate;
@@ -198,11 +198,9 @@ class TranslateLangData
         if (count($dataToUpdate) == count($dataToUpdate, COUNT_RECURSIVE)) {
             foreach ($dataToUpdate as $value) {
                 preg_match_all("/{([^:}]*):?([^}]*)}/", $value, $matches);
-                $this->ignoreVariables = array_unique(array_merge($this->ignoreVariables, (array)current($matches)));
+                $this->ignoreVariables = array_unique(array_merge($this->ignoreVariables, (array) current($matches)));
                 $replacements = preg_filter('/$/', '</span>', preg_filter('/^/', "<span translate='no'>", $this->ignoreVariables));
                 $replacements = array_combine($this->ignoreVariables, $replacements);
-                $value = str_ireplace("'",  "&apos;", $value);
-                $value = str_ireplace('"',  "&quot;", $value);
                 foreach ($replacements as $key => $val) {
                     $value = str_replace($key, $val, $value);
                 }

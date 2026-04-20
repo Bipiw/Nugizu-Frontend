@@ -18,4 +18,9 @@ class GoogleShoppingFeedSettingsController extends AdvertisementFeedSettingsCont
         */
         return $frm;
     }
+
+    public static function getMaskedFieldArray(): array
+    {
+        return ['developer_key', 'client_id', 'client_secret'];
+    }
 }

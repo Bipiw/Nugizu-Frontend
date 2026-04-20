@@ -114,7 +114,7 @@ trait PluginHelper
 
         return true;
     }
-    
+
 
     /** updateSettings
      *

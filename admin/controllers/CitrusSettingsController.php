@@ -10,4 +10,9 @@ class CitrusSettingsController extends PaymentMethodSettingsController
         $frm->addRequiredField(Labels::getLabel('FRM_SECRET_KEY', $langId), 'merchant_secret_key');
         return $frm;
     }
+
+    public static function getMaskedFieldArray(): array
+    {
+        return ['merchant_access_key', 'merchant_secret_key'];
+    }
 }

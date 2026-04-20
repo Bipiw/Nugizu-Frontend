@@ -13,11 +13,13 @@ class ElasticSearchSettingsController extends FullTextSearchSettingsController
                     'type' => PluginSetting::TYPE_STRING,
                     'required' => false,
                     'label' => "Elastic Search username",
+                    'masking' => true
                 ],
                 'password' => [
                     'type' => PluginSetting::TYPE_STRING,
                     'required' => false,
                     'label' => "Elastic Search password",
+                    'masking' => true
                 ]
             ];
     }

@@ -9,4 +9,9 @@ class StripeSettingsController extends PaymentMethodSettingsController
         $frm->addRequiredField(Labels::getLabel('FRM_PUBLISHABLE_KEY', $langId), 'publishableKey');
         return $frm;
     }
+
+    public static function getMaskedFieldArray(): array
+    {
+        return ['privateKey', 'publishableKey'];
+    }
 }

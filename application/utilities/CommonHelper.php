@@ -14,7 +14,7 @@ class CommonHelper extends FatUtility
     {
         self::setClassVariables($isAdmin);
 
-        $currencyNdLangData = CacheHelper::get('currencyNdLangData' .  self::$_currency_id . '-' . self::$_lang_id, CONF_DEF_CACHE_TIME, '.txt');
+        $currencyNdLangData = CacheHelper::get('currencyNdLangData' . self::$_currency_id . '-' . self::$_lang_id, CONF_DEF_CACHE_TIME, '.txt');
         if ($currencyNdLangData) {
             $arr = json_decode($currencyNdLangData, true);
             $currencyData = $arr['currencyData'];
@@ -169,7 +169,7 @@ class CommonHelper extends FatUtility
     public static function setLangId(int $langId)
     {
         if (1 > $langId) {
-            self::$_lang_id =  FatUtility::int(FatApp::getConfig('CONF_DEFAULT_SITE_LANG', FatUtility::VAR_INT, 1));
+            self::$_lang_id = FatUtility::int(FatApp::getConfig('CONF_DEFAULT_SITE_LANG', FatUtility::VAR_INT, 1));
             return;
         }
         self::$_lang_id = $langId;
@@ -679,7 +679,7 @@ class CommonHelper extends FatUtility
     public static function displayComissionPercentage($value = 0)
     {
         if (round($value, 0) == $value) {
-            return  round($value, 0);
+            return round($value, 0);
         } else {
             return $value;
         }
@@ -699,7 +699,7 @@ class CommonHelper extends FatUtility
             $symbolLeft = self::getCurrencySymbolLeft();
             $symbolRight = self::getCurrencySymbolRight();
         }
-        return   $symbolLeft . $symbolRight;
+        return $symbolLeft . $symbolRight;
     }
 
     public static function numberStringFormat($number)
@@ -798,8 +798,8 @@ class CommonHelper extends FatUtility
 
     public static function numberFormat($val, $numberFormat = true, $stringFormat = false, $decimals = 2)
     {
-        $decimalpoint =  FatApp::getConfig('CONF_DEFAULT_CURRENCY_SEPARATOR', FatUtility::VAR_STRING, '.');
-        $separator =  $decimalpoint == '.' ? ',' : '.';
+        $decimalpoint = FatApp::getConfig('CONF_DEFAULT_CURRENCY_SEPARATOR', FatUtility::VAR_STRING, '.');
+        $separator = $decimalpoint == '.' ? ',' : '.';
 
         if ($numberFormat && !$stringFormat) {
             $val = number_format($val, $decimals, $decimalpoint, $separator);
@@ -1190,7 +1190,8 @@ class CommonHelper extends FatUtility
         if ($condition_id == 0 || $condition_field == "" || $condition_lang_field == "" || $lang_table == "" || empty($lang_flds)) {
             return array();
         }
-        $langs = Language::getAllNames();;
+        $langs = Language::getAllNames();
+        ;
         $array = array();
         $srch = new SearchBase($lang_table);
         $srch->addCondition($condition_field, '=', $condition_id);
@@ -1372,7 +1373,7 @@ class CommonHelper extends FatUtility
     {
         $instance = FatApplication::getInstance();
         if ($template == '') {
-            $themeDirName = FatUtility::camel2dashed(substr($instance->getController(), 0, - (strlen('controller'))));
+            $themeDirName = FatUtility::camel2dashed(substr($instance->getController(), 0, -(strlen('controller'))));
             $actionName = FatUtility::camel2dashed($instance->getAction()) . '.php';
             $template = $themeDirName . '/' . $actionName;
         }
@@ -1703,7 +1704,7 @@ class CommonHelper extends FatUtility
             $days = 100;
         }
 
-        return  date('Y-m-d', strtotime("+" . $days . " " . $duration, strtotime($sub_last_date)));
+        return date('Y-m-d', strtotime("+" . $days . " " . $duration, strtotime($sub_last_date)));
     }
 
     public static function isCsvValidMimes()
@@ -1737,7 +1738,7 @@ class CommonHelper extends FatUtility
             $dropDown .= '<option ' . $selectedStr . ' value="' . $key . '">' . $val . '</option>';
         }
         $dropDown .= '</select>';
-        return  $dropDown;
+        return $dropDown;
     }
 
     public static function getUserFirstName($userName = '')
@@ -1783,11 +1784,11 @@ class CommonHelper extends FatUtility
 
     public static function getPaymentCancelPageUrl()
     {
-        return  UrlHelper::generateFullUrl("Custom", "paymentCancel");
+        return UrlHelper::generateFullUrl("Custom", "paymentCancel");
     }
     public static function getPaymentFailurePageUrl()
     {
-        return  UrlHelper::generateFullUrl("Custom", "paymentFailed");
+        return UrlHelper::generateFullUrl("Custom", "paymentFailed");
     }
 
     public static function minifyHtml($input)
@@ -2732,24 +2733,24 @@ class CommonHelper extends FatUtility
         return [];
     }
 
-    public static function getFullfilmentIcon(int $fullfilment,int $langid): string
+    public static function getFullfilmentIcon(int $fullfilment, int $langid): string
     {
         $fullfilemtarray = Shipping::getOrderFulFillmentArr($langid);
         switch ($fullfilment) {
             case Shipping::FULFILMENT_PICKUP:
-                return '<span data-bs-toggle="tooltip" data-bs-placement="top" title="'.$fullfilemtarray[$fullfilment].'"><svg class="svg" height="35" width="35">
+                return '<span data-bs-toggle="tooltip" data-bs-placement="top" title="' . $fullfilemtarray[$fullfilment] . '"><svg class="svg" height="35" width="35">
                                     <use xlink:href="/images/retina/sprite.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#pickup">
                                     </use>
                                 </svg></span>';
                 break;
             case Shipping::FULFILMENT_SHIP:
-                return '<span data-bs-toggle="tooltip" data-bs-placement="top" title="'.$fullfilemtarray[$fullfilment].'"><svg class="svg" height="35" width="35">
+                return '<span data-bs-toggle="tooltip" data-bs-placement="top" title="' . $fullfilemtarray[$fullfilment] . '"><svg class="svg" height="35" width="35">
                                     <use xlink:href="/images/retina/sprite.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#ship">
                                     </use>
                                 </svg></span>';
                 break;
             case Shipping::FULFILMENT_INSTANT_DELIVERY:
-                return '<span data-bs-toggle="tooltip" data-bs-placement="top" title="'.$fullfilemtarray[$fullfilment].'"><svg class="svg" height="35" width="35">
+                return '<span data-bs-toggle="tooltip" data-bs-placement="top" title="' . $fullfilemtarray[$fullfilment] . '"><svg class="svg" height="35" width="35">
                                     <use xlink:href="/images/retina/sprite.svg' . AttachedFile::setTimeParam(RELEASE_DATE) . '#instant">
                                     </use>
                                 </svg></span>';

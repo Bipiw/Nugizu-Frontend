@@ -50,4 +50,9 @@ class PaynowSettingsController extends PaymentMethodSettingsController
 
         return $frm;
     }
+
+    public static function getMaskedFieldArray(): array
+    {
+        return ['api_access_key', 'signature_calculation_key', 'live_api_access_key', 'live_signature_calculation_key'];
+    }
 }

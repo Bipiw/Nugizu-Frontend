@@ -11,6 +11,7 @@ class DeepAISettingsController extends ArtificialIntelligenceSettingsController
                 'type' => PluginSetting::TYPE_STRING,
                 'required' => true,
                 'label' => "Api Key",
+                'masking' => true
             ],
             'info' => [
                 'type' => PluginSetting::TYPE_HTML,

@@ -40,7 +40,7 @@ class Configurations extends FatModel
 
     public static function getLangTypeFormArr()
     {
-        return  array(
+        return array(
             Configurations::FORM_CMS,
             Configurations::FORM_LOCAL,
             Configurations::FORM_EMAIL,
@@ -57,7 +57,7 @@ class Configurations extends FatModel
             return json_decode($confTabsCacheVar, true);
         }
 
-        $arr =   array(
+        $arr = array(
             Configurations::FORM_LOCAL => Labels::getLabel('NAV_BUSINESS_PROFILE', $langId),
             Configurations::FORM_USER_ACCOUNT => Labels::getLabel('NAV_USER_ACCOUNT', $langId),
             Configurations::FORM_MEDIA => Labels::getLabel('NAV_BUSINESS_LOGO', $langId),
@@ -117,7 +117,7 @@ class Configurations extends FatModel
             Configurations::FORM_SYSTEM => Labels::getLabel('NAV_SETUP_SYSTEM_LEVEL_CONFIGURATIONS', $langId),
             Configurations::FORM_LIVE_CHAT => Labels::getLabel('NAV_SETUP_LIVE-CHAT_MODULE_VISIBILITY', $langId),
             Configurations::FORM_PPC => Labels::getLabel('NAV_SETUP_COST-PER-CLICK,_PPC_SLIDES_COUNT_AND_MORE', $langId),
-       //     Configurations::FORM_DELIVERY_SETTINGS => Labels::getLabel('NAV_SETUP_DELIVERY_SETTINGS', $langId),
+            //     Configurations::FORM_DELIVERY_SETTINGS => Labels::getLabel('NAV_SETUP_DELIVERY_SETTINGS', $langId),
             /* Configurations::FORM_SERVER => Labels::getLabel('NAV_SETUP_SSL_AND_MAINTENANCE_MODE', $langId), */
         );
         CacheHelper::create('confTabMsgCacheVar' . $langId, json_encode($arr), CacheHelper::TYPE_LABELS);
@@ -208,7 +208,7 @@ class Configurations extends FatModel
             self::FORM_SYSTEM => 'system',
             self::FORM_LIVE_CHAT => 'live-chat',
             self::FORM_PPC => 'ppc',
-         //   self::FORM_DELIVERY_SETTINGS => 'delivery-settings',
+                //   self::FORM_DELIVERY_SETTINGS => 'delivery-settings',
             self::FORM_RFQ => 'request-quote',
             /* self::FORM_SERVER => 'server', */
         ];
@@ -224,5 +224,15 @@ class Configurations extends FatModel
         ];
 
         return $arr[$formType] ?? [];
+    }
+
+    public static function getMaskedFldArray(): array
+    {
+        return [
+            'CONF_GOOGLEMAP_API_KEY',
+            'CONF_TRANSLATOR_SUBSCRIPTION_KEY',
+            'CONF_JW_PLAYER_KEY',
+            'CONF_GOOGLE_FONTS_API_KEY',
+        ];
     }
 }

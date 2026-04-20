@@ -52,4 +52,9 @@ class PaypalSettingsController extends PaymentMethodSettingsController
 
         return $frm;
     }
+
+    public static function getMaskedFieldArray(): array
+    {
+        return ['live_secret_key', 'live_client_id', 'secret_key', 'client_id'];
+    }
 }

@@ -9,4 +9,9 @@ class RazorpaySettingsController extends PaymentMethodSettingsController
         $frm->addRequiredField(Labels::getLabel('FRM_KEY_SECRET', $langId), 'merchant_key_secret');
         return $frm;
     }
+
+    public static function getMaskedFieldArray(): array
+    {
+        return ['merchant_key_secret', 'merchant_key_id'];
+    }
 }
