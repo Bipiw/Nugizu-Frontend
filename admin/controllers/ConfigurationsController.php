@@ -258,8 +258,7 @@ class ConfigurationsController extends ListingBaseController
                 unset($post[$fld]);
             }
         }
-        CommonHelper::printArray($post, 1);
-
+       
         if (!$record->update($post)) {
             LibHelper::exitWithError($record->getError(), true);
         }

@@ -454,7 +454,7 @@ class Plugin extends PluginCommon
         // 4. Long (13+ chars) → first 4 + last 4
         return substr($value, 0, 4)
             . str_repeat($maskChar, $length - 8)
-            . substr($value, -4);
+            . substr($value, -6);
     }
 
     public static function isMaskedValue($value)

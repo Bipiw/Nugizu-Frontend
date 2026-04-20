@@ -9,12 +9,8 @@ class AfterShipShipmentSettingsController extends ShipmentSettingsController
                 'type' => PluginSetting::TYPE_STRING,
                 'required' => true,
                 'label' => "Api Key",
+                'masking' => true,
             ]
         ];
-    }
-
-    public static function getMaskedFieldArray(): array
-    {
-        return ['api_key'];
     }
 }

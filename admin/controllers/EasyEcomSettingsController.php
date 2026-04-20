@@ -9,6 +9,7 @@ class EasyEcomSettingsController extends MarketplaceChannelsSettingsController
                 'type' => PluginSetting::TYPE_STRING,
                 'required' => true,
                 'label' => "EasyEcom Token",
+                'masking' => true
             ]
         ];
     }

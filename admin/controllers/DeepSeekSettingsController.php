@@ -11,6 +11,7 @@ class DeepSeekSettingsController extends PluginSettingController
                 'type' => PluginSetting::TYPE_STRING,
                 'required' => true,
                 'label' => "Api Key",
+                'masking' => true
             ],
             'info' => [
                 'type' => PluginSetting::TYPE_HTML,
@@ -19,10 +20,5 @@ class DeepSeekSettingsController extends PluginSettingController
                 'htmlAfterField' => $htmlAfterField,
             ]
         ];
-    }
-
-    public static function getMaskedFieldArray(): array
-    {
-        return ['api_key'];
     }
 }

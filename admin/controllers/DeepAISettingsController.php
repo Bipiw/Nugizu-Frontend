@@ -11,6 +11,7 @@ class DeepAISettingsController extends ArtificialIntelligenceSettingsController
                 'type' => PluginSetting::TYPE_STRING,
                 'required' => true,
                 'label' => "Api Key",
+                'masking' => true
             ],
             'info' => [
                 'type' => PluginSetting::TYPE_HTML,
@@ -19,10 +20,5 @@ class DeepAISettingsController extends ArtificialIntelligenceSettingsController
                 'htmlAfterField' => $htmlAfterField,
             ]
         ];
-    }
-
-    public static function getMaskedFieldArray(): array
-    {
-        return ['api_key'];
     }
 }
