@@ -45,17 +45,17 @@ class PluginSetting
             return false;
         }
         $smt = '';
-        if (!empty($ignoreFlds)) {
+        /* if (!empty($ignoreFlds)) {
             $smtVar = trim(str_repeat('?,', count($ignoreFlds)), ',');
             $smt = ' and ' . static::DB_TBL_PREFIX . 'key NOT IN (' . $smtVar . ')';
-        }
+        } */
 
         $statement = [
             'smt' => static::DB_TBL_PREFIX . 'plugin_id = ? and ' . static::DB_TBL_PREFIX . 'record_id = ?' . $smt,
-            'vals' => array_merge([
+            'vals' => [
                 $this->pluginId,
                 $this->recordId
-            ], $ignoreFlds)
+            ]
         ];
         if (!FatApp::getDb()->deleteRecords(static::DB_TBL, $statement)) {
             $this->error = FatApp::getDb()->getError();
