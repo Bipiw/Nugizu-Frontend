@@ -77,16 +77,24 @@ class PluginSettingController extends ListingBaseController
             LibHelper::exitWithError(current($this->frmObj->getValidationErrors()), true);
         }
         $post = array_map('trim', $post);
+        $keyName = FatApp::getPostedData('keyName', FatUtility::VAR_STRING, '');
 
+        if (empty($keyName)) {
+            LibHelper::dieJsonError(Labels::getLabel('ERR_INVALID_KEY_NAME'));
+        }
+
+        $plugin = LibHelper::callPlugin($keyName, [$this->siteLangId], $error, $this->siteLangId, false);
         $ignoreFlds = [];
         $class = get_called_class();
+        $settingsArr = $plugin->getSettings();
+
         if (method_exists($class, 'getConfigurationKeys')) {
             $requirements = $class::getConfigurationKeys();
             foreach ($requirements as $key => $value) {
                 if (isset($value['masking']) && $value['masking']) {
                     if (Plugin::isMaskedValue($post[$key])) {
                         $ignoreFlds[] = $key;
-                        unset($post[$key]);
+                        $post[$key] = $settingsArr[$key];
                     }
                 }
             }
@@ -95,18 +103,12 @@ class PluginSettingController extends ListingBaseController
             foreach ($maskedFields as $key) {
                 if (Plugin::isMaskedValue($post[$key])) {
                     $ignoreFlds[] = $key;
-                    unset($post[$key]);
+                    $post[$key] = $settingsArr[$key];
                 }
             }
         }
-
-        $keyName = FatApp::getPostedData('keyName', FatUtility::VAR_STRING, '');
-        if (empty($keyName)) {
-            LibHelper::dieJsonError(Labels::getLabel('ERR_INVALID_KEY_NAME'));
-        }
-
         $error = '';
-        $plugin = LibHelper::callPlugin($keyName, [$this->siteLangId], $error, $this->siteLangId, false);
+
         if (false === $plugin) {
             $error = !empty($error) ? $error : Labels::getLabel('LBL_UNABLE_TO_LOCATE_REQUIRED_FILE.');
             FatUtility::dieJsonError($error);
