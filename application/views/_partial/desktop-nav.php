@@ -123,8 +123,7 @@
                                         <div class="categories-cols">
                                             <ul class="categories-list" role="menu">
                                                 <li class="categories-list-item" role="none">
-                                                    <a class="categories-list-link categories-list-head"
-                                                        data-org-url="<?php echo $OrgUrl; ?>" href="<?php echo $url; ?>"
+                                                    <a class="categories-list-link categories-list-head" target="<?php echo $link['nlink_target']; ?>" data-org-url="<?php echo $OrgUrl; ?>" href="<?php echo $url; ?>"
                                                         role="menuitem"><?php echo $link['nlink_caption']; ?></a>
                                                 </li>
                                                 <?php $subChild = 0;
