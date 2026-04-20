@@ -84,7 +84,6 @@ class PluginSettingController extends ListingBaseController
         }
 
         $plugin = LibHelper::callPlugin($keyName, [$this->siteLangId], $error, $this->siteLangId, false);
-        $ignoreFlds = [];
         $class = get_called_class();
         $settingsArr = $plugin->getSettings();
 
@@ -93,7 +92,6 @@ class PluginSettingController extends ListingBaseController
             foreach ($requirements as $key => $value) {
                 if (isset($value['masking']) && $value['masking']) {
                     if (Plugin::isMaskedValue($post[$key])) {
-                        $ignoreFlds[] = $key;
                         $post[$key] = $settingsArr[$key];
                     }
                 }
@@ -102,7 +100,6 @@ class PluginSettingController extends ListingBaseController
             $maskedFields = $class::getMaskedFieldArray();
             foreach ($maskedFields as $key) {
                 if (Plugin::isMaskedValue($post[$key])) {
-                    $ignoreFlds[] = $key;
                     $post[$key] = $settingsArr[$key];
                 }
             }
@@ -127,7 +124,7 @@ class PluginSettingController extends ListingBaseController
         }
 
         $pluginSetting = new PluginSetting($post["plugin_id"]);
-        if (!$pluginSetting->save($post, $ignoreFlds)) {
+        if (!$pluginSetting->save($post)) {
             LibHelper::exitWithError($pluginSetting->getError(), true);
         }
 
