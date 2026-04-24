@@ -18,11 +18,11 @@ $selectFld->setFieldTagAttribute('id', 'searched_category');
     $headerSrchFrm->setFormTagAttribute('role', 'Search');
     $headerSrchFrm->setFormTagAttribute('id', 'frm-main-search');
     $keywordFld->setFieldTagAttribute('class', 'open-search-input search--keyword search--keyword--js');
-?>
+    ?>
     <?php echo $headerSrchFrm->getFormTag();
 
     if (!empty($productTypes) && count($productTypes) > 1) {
-    ?>
+        ?>
         <div class="dropdown productTypeDropdown">
             <button id="" class="btn btn-select dropdown-toggle productvalueJs" type="button" data-bs-toggle="dropdown"
                 aria-expanded="false">
@@ -33,7 +33,8 @@ $selectFld->setFieldTagAttribute('id', 'searched_category');
                     <button class=" dropdown-menu-link productTypeJS active" type="button" data-value="0">
 
                         <svg class="svg" width="18" height="18">
-                            <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#product-0">
+                            <use
+                                xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#product-0">
                             </use>
                         </svg>
                         <?php echo Labels::getLabel('LBL_ALL_PRODUCTS', $siteLangId) ?>
@@ -45,21 +46,22 @@ $selectFld->setFieldTagAttribute('id', 'searched_category');
                         <button class="dropdown-menu-link productTypeJS" type="button"
                             data-value="<?php echo htmlspecialchars($key); ?>">
                             <svg class="svg" width="18" height="18">
-                                <use xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#product-<?php echo $key ?>">
+                                <use
+                                    xlink:href="<?php echo CONF_WEBROOT_URL; ?>images/retina/sprite-actions.svg<?php echo AttachedFile::setTimeParam(RELEASE_DATE); ?>#product-<?php echo $key ?>">
                                 </use>
                             </svg>
-                            <?php echo htmlspecialchars($type); ?>
+                            <?php echo CommonHelper::renderHtml($type); ?>
                         </button>
                     </li>
                 <?php } ?>
             </ul>
         </div>
-    <?php
+        <?php
     }
     echo $headerSrchFrm->getFieldHTML('keyword'); ?>
     <button type="submit" class="open-search-btn" aria-label="Search">
-        <svg class="svg" width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
-            fill="currentColor" aria-hidden="true">
+        <svg class="svg" width="18" height="18" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"
+            aria-hidden="true">
             <path
                 d="M18.031 16.6168L22.3137 20.8995L20.8995 22.3137L16.6168 18.031C15.0769 19.263 13.124 20 11 20C6.032 20 2 15.968 2 11C2 6.032 6.032 2 11 2C15.968 2 20 6.032 20 11C20 13.124 19.263 15.0769 18.031 16.6168ZM16.0247 15.8748C17.2475 14.6146 18 12.8956 18 11C18 7.1325 14.8675 4 11 4C7.1325 4 4 7.1325 4 11C4 14.8675 7.1325 18 11 18C12.8956 18 14.6146 17.2475 15.8748 16.0247L16.0247 15.8748Z">
             </path>
