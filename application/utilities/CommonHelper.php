@@ -644,6 +644,11 @@ class CommonHelper extends FatUtility
         return $amount;
     }
 
+    public static function htmlSpecialChars($str)
+    {
+        return htmlspecialchars($str, ENT_QUOTES, 'UTF-8');
+    }
+
     public static function renderHtml($content = '', $stripJs = false)
     {
         if (empty($content)) {
@@ -1190,8 +1195,7 @@ class CommonHelper extends FatUtility
         if ($condition_id == 0 || $condition_field == "" || $condition_lang_field == "" || $lang_table == "" || empty($lang_flds)) {
             return array();
         }
-        $langs = Language::getAllNames();
-        ;
+        $langs = Language::getAllNames();;
         $array = array();
         $srch = new SearchBase($lang_table);
         $srch->addCondition($condition_field, '=', $condition_id);
@@ -1373,7 +1377,7 @@ class CommonHelper extends FatUtility
     {
         $instance = FatApplication::getInstance();
         if ($template == '') {
-            $themeDirName = FatUtility::camel2dashed(substr($instance->getController(), 0, -(strlen('controller'))));
+            $themeDirName = FatUtility::camel2dashed(substr($instance->getController(), 0, - (strlen('controller'))));
             $actionName = FatUtility::camel2dashed($instance->getAction()) . '.php';
             $template = $themeDirName . '/' . $actionName;
         }
