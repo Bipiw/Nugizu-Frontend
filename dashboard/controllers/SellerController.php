@@ -5168,7 +5168,9 @@ class SellerController extends SellerBaseController
             $cartTypeFld = $frm->addSelectBox(Labels::getLabel('FRM_CART_TYPE', $this->siteLangId), 'selprod_cart_type', SellerProduct::getCartType($this->siteLangId, $unsetKeyArr), SellerProduct::CART_TYPE_BOTH, array('class' => 'fieldsVisibilityJs onlyShowHideJs'), '');
             $cartTypeFld->requirements()->setRequired();
 
-            if (0 < $shopDetails['shop_rfq_enabled']) {
+            $isIndividualType = (RequestForQuote::TYPE_INDIVIDUAL == FatApp::getConfig('CONF_RFQ_MODULE_TYPE', FatUtility::VAR_INT, 0));
+
+            if (!$isIndividualType || ($isIndividualType && !empty($shopDetails['shop_rfq_enabled']))) {
                 $frm->addCheckBox(Labels::getLabel("FRM_HIDE_PRICE", $this->siteLangId), 'selprod_hide_price', 1, array(), false, 0);
 
                 $hidePriceReqFld = new FormFieldRequirement('selprod_hide_price', Labels::getLabel('FRM_HIDE_PRICE', $this->siteLangId));
