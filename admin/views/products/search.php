@@ -36,9 +36,9 @@ foreach ($arrListing as $sn => $row) {
                 break;
             case 'user_name':
                 if ($canViewUsers) {
-                    !empty($row[$key]) ? $td->appendElement('a', array('href' => 'javascript:void(0)', 'onclick' => 'redirectfunc("' . UrlHelper::generateUrl('Users') . '",{user_id:' . $row['product_seller_id'] . '})'), $row[$key]) : $td->appendElement('plaintext', $tdAttr, (!empty($row[$key]) ? $row[$key] : 'Admin'), true);
+                    !empty($row[$key]) ? $td->appendElement('a', array('href' => 'javascript:void(0)', 'onclick' => 'redirectfunc("' . UrlHelper::generateUrl('Users') . '",{user_id:' . $row['product_seller_id'] . '})'), FatUtility::decodeHtmlEntities($row[$key])) : $td->appendElement('plaintext', $tdAttr, (!empty($row[$key]) ? FatUtility::decodeHtmlEntities($row[$key]) : 'Admin'), true);
                 } else {
-                    $td->appendElement('plaintext', $tdAttr, (!empty($row[$key]) ? $row[$key] : 'Admin'), true);
+                    $td->appendElement('plaintext', $tdAttr, (!empty($row[$key]) ? FatUtility::decodeHtmlEntities($row[$key]) : 'Admin'), true);
                 }
                 break;
             case 'attrgrp_name':

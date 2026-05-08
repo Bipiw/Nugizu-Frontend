@@ -11,7 +11,7 @@ $headingBackButton = $headingBackButton ?? false;
                 <?php if (false !== $headingBackButton) {
                     $href = $headingBackButton['href'] ?? 'javascript:void(0);';
                     $onclick = $headingBackButton['onclick'] ?? 'history.back()';
-                    ?>
+                ?>
                     <a class="btn btn-back" href="<?php echo $href; ?>" onclick="<?php echo $onclick; ?>">
                         <svg class="svg" width="18" height="18">
                             <use
@@ -21,7 +21,7 @@ $headingBackButton = $headingBackButton ?? false;
                     </a>
                 <?php } ?>
 
-                <?php echo $headingLabel; ?>
+                <?php echo html_entity_decode($headingLabel, ENT_QUOTES, 'UTF-8'); ?>
             </h2>
         <?php }
 
