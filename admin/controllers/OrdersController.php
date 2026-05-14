@@ -682,10 +682,12 @@ class OrdersController extends ListingBaseController
             $this->setShippingUser($data['optsu_op_id'], $data['optsu_user_id'], $shipBySellerID);
         }
         /* sending of email notification[ */
-        $emailNotificationObj = new EmailHandler();
-        if (!$emailNotificationObj->sendNewOrderAssignedNotification($this->siteLangId, $orderDetail)) {
-            Message::addErrorMessage($emailNotificationObj->getError());
-            FatUtility::dieWithError(Message::getHtml());
+        if ($orderDetail['opshipping_fulfillment_type'] == Shipping::FULFILMENT_INSTANT_DELIVERY) {
+            $emailNotificationObj = new EmailHandler();
+            if (!$emailNotificationObj->sendNewOrderAssignedNotification($this->siteLangId, $orderDetail)) {
+                Message::addErrorMessage($emailNotificationObj->getError());
+                FatUtility::dieWithError(Message::getHtml());
+            }
         }
         /* ] */
         $this->set('msg', $this->str_update_record);

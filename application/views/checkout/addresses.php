@@ -51,7 +51,7 @@
                                             </p>
                                             <?php if (strlen((string) $address['addr_phone']) > 0) {
                                                 $addrPhone = ValidateElement::formatDialCode($address['addr_phone_dcode']) . $address['addr_phone'];
-                                                ?>
+                                            ?>
                                                 <ul class="phone-list">
                                                     <li class="phone-list-item phone-txt">
                                                         <svg class="svg" width="20" height="20">
@@ -102,28 +102,22 @@
         </form>
     </div>
 </div>
-<div class="modal-footer">
-    <div class="row">
-        <?php
-        $resetJsFunc = 'showAddressList();';
-        $contiJsFunc = 'setUpAddressSelection();';
-        if ($addressType == Address::ADDRESS_TYPE_BILLING) {
-            $resetJsFunc = 'loadAddressDiv(1);';
-            $contiJsFunc = 'setUpBillingAddressSelection(this);';
-        }
-        ?>
-        <div class="col">
-            <button type="button" class="btn btn-outline-gray btn-wide" onclick="<?php echo $resetJsFunc; ?>">
-                <?php echo Labels::getLabel('LBL_RESET', $siteLangId); ?>
-            </button>
-        </div>
-        <div class="col-auto">
-            <button type="button" class="btn btn-brand btn-wide" id="btn-continue-js"
-                onclick="<?php echo $contiJsFunc; ?>"
-                title="<?php echo Labels::getLabel('LBL_SET_SELECTED_ADDRESS_AS_SHIPPING_ADDRESS', $siteLangId); ?>"
-                data-bs-toggle="tooltip">
-                <?php echo Labels::getLabel('LBL_SAVE', $siteLangId); ?>
-            </button>
-        </div>
-    </div>
+<div class="modal-footer justify-content-between">
+    <?php
+    $resetJsFunc = 'showAddressList();';
+    $contiJsFunc = 'setUpAddressSelection();';
+    if ($addressType == Address::ADDRESS_TYPE_BILLING) {
+        $resetJsFunc = 'loadAddressDiv(1);';
+        $contiJsFunc = 'setUpBillingAddressSelection(this);';
+    }
+    ?>
+    <button type="button" class="btn btn-outline-gray btn-wide" onclick="<?php echo $resetJsFunc; ?>">
+        <?php echo Labels::getLabel('LBL_RESET', $siteLangId); ?>
+    </button>
+    <button type="button" class="btn btn-brand btn-wide" id="btn-continue-js"
+        onclick="<?php echo $contiJsFunc; ?>"
+        title="<?php echo Labels::getLabel('LBL_SET_SELECTED_ADDRESS_AS_SHIPPING_ADDRESS', $siteLangId); ?>"
+        data-bs-toggle="tooltip">
+        <?php echo Labels::getLabel('LBL_SAVE', $siteLangId); ?>
+    </button>
 </div>
