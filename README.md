@@ -35,11 +35,6 @@ You will require the following server specifications for setting up the Yokart s
        - 5.7 or greater
        - sql_mode - strict_trans_tables should be disabled.
 
-## Documentation & Updates
-
-- [Documentation](https://www.yo-kart.com/resource-center.html) Find All The Resources At One Place To Help You Setup Your eCommerce Marketplace Successfully.
-- [Server Requirements](https://www.yo-kart.com/yokart-server-requirements.html) Server Requirements.
-
 ## Installation Instructions
 
 1. **Prerequisite**
@@ -55,7 +50,7 @@ You will require the following server specifications for setting up the Yokart s
 		sudo apt install git
 		git --version
 		cd ./path/to/your/rootdir
-		git clone git@github.com:AblySoft268/yokart-marketplace.git .
+		git clone git@github.com:Bipiw/Nugizu-Frontend.git
 		
     **Note:** OR if you have script files, Upload script files to the root directory and continue.
 
