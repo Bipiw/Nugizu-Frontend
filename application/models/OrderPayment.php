@@ -102,6 +102,7 @@ class OrderPayment extends Orders
             "order_wallet_amount_charge" => $orderInfo['order_wallet_amount_charge'],
             "paypal_bn" => "FATbit_SP",
             "order_pmethod_id" => $orderInfo['order_pmethod_id'],
+			"order_payment_url" => $orderInfo['order_payment_url'],
         );
 
         /* if (empty($orderInfo) || empty($userInfo) || empty($addresses)){

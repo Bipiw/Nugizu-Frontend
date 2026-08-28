@@ -30,7 +30,7 @@ if (!$userActiveTab) {
         </p>
         <p class="version">
             <?php $str =  CommonHelper::getTechPartner(true);
-            echo !empty($str) ? $str : CONF_WEB_APP_VERSION; ?></p>
+            // echo !empty($str) ? $str : CONF_WEB_APP_VERSION; ?></p>
     </div>
     <div class="mobile-actions">
         <div class="mobile-actions-item">

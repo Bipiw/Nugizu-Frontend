@@ -361,6 +361,13 @@ class Aramex extends ShippingServicesBase
     {
         $this->setServiceRequest(self::REQUEST_RATE);
 
+        $group = 'DOM';
+        $ProductType = 'ONP';
+        if ($this->fromAddress['CountryCode'] != $this->toAddress['CountryCode']) {
+            $group = 'EXP';
+            $ProductType = 'PPX';
+        }
+
         $requestParam = [
             'ClientInfo' => $this->getClientInfo(),
             'Transaction' => [
@@ -370,8 +377,8 @@ class Aramex extends ShippingServicesBase
             'DestinationAddress' => $this->toAddress,
             'ShipmentDetails' => [
                 'PaymentType' => 'P',
-                'ProductGroup' => 'EXP',
-                'ProductType' => 'PPX', /* When EPX Used Failed to get Rate */
+                'ProductGroup' => $group,
+                'ProductType' => $ProductType, /* When EPX Used Failed to get Rate */
                 'ActualWeight' => array('Value' => $this->weight, 'Unit' => 'KG'),
                 'ChargeableWeight' => array('Value' => $this->weight, 'Unit' => 'KG'),
                 'NumberOfPieces' => $this->orderQty
@@ -452,6 +459,13 @@ class Aramex extends ShippingServicesBase
         $this->setServiceRequest(self::REQUEST_SHIPPING);
         $clientInfo = $this->getClientInfo();
 
+        $group = 'DOM';
+        $ProductType = 'ONP';
+        if ($this->fromAddress['CountryCode'] != $this->toAddress['CountryCode']) {
+            $group = 'EXP';
+            $ProductType = 'PPX';
+        }
+
         $requestParam = array(
             'Shipments' => array(
                 'Shipment' => array(
@@ -474,8 +488,8 @@ class Aramex extends ShippingServicesBase
                     'Details' => array(
                         'Dimensions' => $this->dimensions,
                         'ActualWeight' => array('Value' => $this->weight, 'Unit' => 'KG'),
-                        'ProductGroup' => 'EXP',
-                        'ProductType' => 'EPX',
+                        'ProductGroup' => $group,
+                        'ProductType' => $ProductType,
                         'PaymentType' => 'P',
                         'NumberOfPieces' => $systemOrderDetail['op_qty'],
                         'Items' => [
@@ -590,7 +604,7 @@ class Aramex extends ShippingServicesBase
                         'dateTime' => $trackingResult['UpdateDateTime'],
                         'location' => $trackingResult['UpdateLocation'],
                         'comments' => $trackingResult['Comments'],
-                        'status' => (strtolower($trkData['UpdateDescription']) == strtolower('Delivered') ? self::TRACKING_STATUS_DELIVERED : self::TRACKING_STATUS_PROCESSING),
+                        'status' => (strtolower($trackingResult['UpdateDescription']) == strtolower('Delivered') ? self::TRACKING_STATUS_DELIVERED : self::TRACKING_STATUS_PROCESSING),
                     ];
                 }
             }
@@ -671,6 +685,15 @@ class Aramex extends ShippingServicesBase
                 return false;
             }
         }
+        $orderObj = new Orders();
+        $buyerAddresses = $orderObj->getOrderAddresses($orderData['op_order_id']);
+        $toAddress = (array_key_exists(Orders::SHIPPING_ADDRESS_TYPE, $buyerAddresses)) ? $buyerAddresses[Orders::SHIPPING_ADDRESS_TYPE] : [];
+
+        if (!empty($toAddress)) {
+            if (false === $this->setAddress('', $toAddress['oua_address1'], $toAddress['oua_address2'], $toAddress['oua_city'], $toAddress['oua_state'], $toAddress['oua_zip'], $toAddress['oua_country_code'])) {
+                return false;
+            }
+        }
 
         $shipperContact = [];
         $sellerInfo = $this->getSellerInfo($systemOrderDetail['op_selprod_user_id']);
@@ -705,6 +728,13 @@ class Aramex extends ShippingServicesBase
         $lastPickupTime = date('Y-m-d\TH:i:s', strtotime($orderData['PickupDate'] . ' ' . $orderData['LastPickupTime']));
         $closingTime = date('Y-m-d\TH:i:s', strtotime($orderData['PickupDate'] . ' ' . $orderData['ClosingTime']));
 
+        $group = 'DOM';
+        $ProductType = 'ONP';
+        if ($this->fromAddress['CountryCode'] != $this->toAddress['CountryCode']) {
+            $group = 'EXP';
+            $ProductType = 'EPX';
+        }
+
         $requestParam = array(
             'Pickup' => array(
                 'PickupAddress' => $this->fromAddress,
@@ -721,15 +751,15 @@ class Aramex extends ShippingServicesBase
                 'Status' => 'Pending', //'Ready/Pending',
                 'PickupItems' => array(
                     'PickupItemDetail' => array(
-                        'ProductGroup' => 'EXP',
-                        'ProductType' => 'EPX',
+                        'ProductGroup' => $group,
+                        'ProductType' => $ProductType,
                         'Payment' => 'P',
                         'NumberOfShipments' => $systemOrderDetail['op_qty'],
                         // 'PackageType' => 'Box',
                         'NumberOfPieces' => $systemOrderDetail['op_qty'],
                         'Comments' => $comments,
                         'ShipmentWeight' => array('Value' => $this->weight, 'Unit' => 'KG'),
-                        'ShipmentVolume' => array('Value' => $this->weight, 'Unit' => 'KG'),
+                        // 'ShipmentVolume' => array('Value' => $this->weight, 'Unit' => 'KG'),
                         'ShipmentDimensions' => $this->dimensions
                     )
                 )

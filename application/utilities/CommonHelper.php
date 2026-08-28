@@ -1703,7 +1703,7 @@ class CommonHelper extends FatUtility
             mkdir($dest, 0777, true);
         }
 
-        $file = fopen($fName, 'w');
+        $file = fopen($fName, 'a');
         if (!fwrite($file, $data)) {
             $response = Labels::getLabel('MSG_Could_not_save_file.', CommonHelper::getLangId());
             return false;

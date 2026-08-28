@@ -1771,4 +1771,31 @@ class HomeController extends MyAppController
     {
         $this->_template->render();
     }
+	
+	public function abcd()
+	{
+		//echo __FILE__.'---'.__LINE__;exit;
+		//$phone = '+251977147777';
+		$phone = '+917973782216';
+		$tpl = 'TEST_SMS_NOTIFICATION';
+		$langId = 1;
+		$arrReplacements = [
+			'{SITE_NAME}' => 'nugizu'
+		];
+		
+		$smsArchive = new SmsArchive();
+        $smsArchive->toPhone($phone);
+        $smsArchive->setTemplate($langId, $tpl, $arrReplacements);
+        if (!$smsArchive->send()) {
+			echo __FILE__.'---'.__LINE__;//exit;
+            $bd = $smsArchive->getError();
+			echo '<pre>';
+print_r($bd);
+echo '</pre>';
+exit;
+            //return false;
+        }
+		echo __FILE__.'---'.__LINE__;exit;
+        //return true;
+	}
 }

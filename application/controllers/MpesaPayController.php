@@ -29,7 +29,7 @@ class MpesaPayController extends PaymentController
     protected function allowedCurrenciesArr(): array
     {
         return [
-            "ALL", "CDF", "EGP", "GHS", "INR", "KES", "LSL", "ZAR", "MZN", "RON", "TZS"
+            "ALL", "CDF", "EGP", "GHS", "INR", "KES", "LSL", "ZAR", "MZN", "RON", "TZS", "ETB"
         ];
     }
 
@@ -92,9 +92,11 @@ class MpesaPayController extends PaymentController
             }
 
             $response = $this->plugin->getResponse();
+	
             if (array_key_exists('errorMessage', $response)) {
                 $this->setErrorAndRedirect($response['errorMessage'], FatUtility::isAjaxCall());
             }
+
 
             if (array_key_exists('ResponseCode', $response)) {
                 if (0 < $response['ResponseCode']) {
@@ -239,3 +241,4 @@ class MpesaPayController extends PaymentController
         return array_key_exists($code, $arr) ? $arr[$code] : '';
     }
 }
+

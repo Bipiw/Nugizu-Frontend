@@ -7,7 +7,7 @@
                 <?php $this->includeTemplate('_partial/footer/copyright-text.php', $this->variables, false); ?>
             </div>
             <div class="tech-partner"><?php $str =  CommonHelper::getTechPartner(true);
-                                        echo !empty($str) ? $str : CONF_WEB_APP_VERSION; ?></div>
+                                        //echo !empty($str) ? $str : CONF_WEB_APP_VERSION; ?></div>
         </div>
     </div>
 </footer>

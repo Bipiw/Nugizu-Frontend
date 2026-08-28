@@ -7,8 +7,8 @@
 class Mpesa extends PaymentMethodBase
 {
     public const KEY_NAME = __CLASS__;
-    public const PRODUCTION_URL = 'https://api.safaricom.co.ke';
-    public const SANDBOX_URL = 'https://sandbox.safaricom.co.ke';
+    public const PRODUCTION_URL = 'https://api.safaricom.et';
+    public const SANDBOX_URL = 'https://sandbox.safaricom.et';
 
     public $requiredKeys = [
         'shortcode',
@@ -101,7 +101,7 @@ class Mpesa extends PaymentMethodBase
      */
     public function STKPushSimulationUrl(): string
     {
-        return $this->getActionUrl() . '/mpesa/stkpush/v1/processrequest';
+        return $this->getActionUrl() . '/mpesa/stkpush/v3/processrequest';
     }
 
     /**
@@ -151,8 +151,7 @@ class Mpesa extends PaymentMethodBase
         curl_setopt($curl, CURLOPT_RETURNTRANSFER, 1);
 
         curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, false);
-
-        if (!$this->response = curl_exec($curl)) {
+	if (!$this->response = curl_exec($curl)) {
             $this->error = curl_error($curl);
             if (empty($this->error)) {
 				$this->error = Labels::getLabel('ERR_UNABLE_TO_GENERATE_TOKEN', $this->langId);
@@ -200,7 +199,7 @@ class Mpesa extends PaymentMethodBase
             'Password' => $password,
             'Timestamp' => $timestamp,
             'TransactionType' => 'CustomerBuyGoodsOnline',
-            'Amount' => $amount,
+	    'Amount' => $amount,
             'PartyA' => $customerPhone,
             'PartyB' => $this->shortcode,
             'PhoneNumber' => $customerPhone,
