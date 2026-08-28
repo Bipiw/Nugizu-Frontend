@@ -1,6 +1,6 @@
-## About Yo!Kart
+## About Nugizu
 
-Yo!Kart is a business-centric online marketplace software designed - for entrepreneurs to start their multi-vendor store quickly, for existing retailers to accelerate their digital transformation, and for thriving businesses to lead the digital commerce landscape. We strive to uphold the highest standards of integrity, quality, and commitment.
+Nugizu is a business-centric online marketplace software designed - for entrepreneurs to start their multi-vendor store quickly, for existing retailers to accelerate their digital transformation, and for thriving businesses to lead the digital commerce landscape. We strive to uphold the highest standards of integrity, quality, and commitment.
 
 ## System Requirements
 You will require the following server specifications for setting up the Yokart scripts:
@@ -43,9 +43,9 @@ You will require the following server specifications for setting up the Yokart s
 	- You have installed **Apache** , **MySql** and **PHP** on linux server.
 	- You have installed ioncube loader compatible to **Fatbit library v2.4**
 
-1. **Clone Yo!Kart**
+1. **Clone Nugizu**
 
-    Install git and clone Clone Yo!Kart to your root directory.
+    Install git and clone Clone Nugizu to your root directory.
 
 		sudo apt install git
 		git --version
